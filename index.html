@@ -40,6 +40,8 @@
   .node.d1 .box { fill: #fff; stroke: #dcdcd6; stroke-width: 1; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.05)); }
   .node.d1 text { fill: var(--ink); font-size: 13.5px; font-weight: 600; }
   .node.d2 text { fill: var(--ink); font-weight: 600; }
+  .so { font-size: 1em; background: var(--accent-bg); border-radius: 8px; padding: .5em .8em; margin: .1em 0 1em; }
+  .so b { color: var(--accent); font-weight: 650; }
   h4.eh { font-size: .95em; font-weight: 650; margin: 1.2em 0 .45em; padding-top: .8em; border-top: 1px solid var(--line); }
   .node:hover .box { fill: var(--accent-bg); }
   .node.d0:hover .box { fill: #2c2c2c; }
@@ -409,7 +411,6 @@ const TREE = [
     pts: ['Price wins the easy calls. Safety wins finance.'],
     src: [['Microsoft-Decision-1 announcement', 'https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742']],
     mine: ['fin-bench/summary.md'], kids: [
-    { id: 'comp-ms-chart', title: 'Wrong posts by confidence bar', me: true, vis: [WRONGCHART], pts: ['Full test: My experiments → Finance benchmark → Reconciliation.'] },
   ] },
   { id: 'comp-open', title: 'Open weights: Bison leads', tags: ['Dev', 'Founder'], conf: 'high', kids: [
     { id: 'comp-open-t', title: 'Open-weight ranks on AA',
@@ -568,6 +569,75 @@ const GROUPS = [
 ];
 TREE.length = 0; GROUPS.forEach(g => TREE.push(g));
 
+/* every node carries its own analysis: bullets (pts) and one "so what" line; nothing points to other nodes */
+const OWN = {
+  'g-product': { sum: 'The core works; trust leaks between releases.', pts: ['A first decision takes 3 clicks and costs a fraction of a cent.', 'Every release leaves debris: retired ids, a stale dashboard, three prices.', 'Both newcomer front doors, email sign-up and keyless MCP, dead-end.'], so: 'The product needs release hygiene and a working free path more than new features.' },
+  'g-market': { sum: 'A good model with weak pull.', pts: ['Independent boards confirm +6.4 over Jev.', 'Usage is orders of magnitude below Jev.', 'The one concentrated outside user is a finance app.'], so: 'Compete in a vertical, not on the general leaderboard.' },
+  'g-tests': { sum: 'Drex\'s edge shows where mistakes cost money.', pts: ['Easy routing: every model ties.', 'Reconciliation: Drex for Finance auto-posts the most with zero wrong posts.', 'Credit: zero-shot is near chance for every decision model.', 'Games: one-step judges, not planners.'], so: 'Sell safety on money decisions, not accuracy on easy ones.' },
+  'rec': { pts: ['Each move is cheap to start and has one metric.', 'Order: versions first (days), the compare tool next (weeks), the finance benchmark last (a quarter).'] },
+  'product': { pts: ['Revenue sits in enterprise deals; the API and open weights feed them.', 'Price and version differ by surface: console, website and OpenRouter disagree.', 'Free use stops at $1M, and credit decisions need a human.'], so: 'A good engine wrapped in an inconsistent storefront.' },
+  'console': { pts: ['About a minute to a first decision once credit exists.', 'What the console shows lags the product by a release.', 'Nothing in it helps debug a production call.'], so: 'Great for a demo, thin for production.' },
+  'docs': { pts: ['Broad: 202 pages, 1,307 internal links, almost all working.', 'The gap is release hygiene: retired ids, an undocumented formula, no changelog.'], so: 'Docs are written well and maintained badly.' },
+  'ux': { pts: ['Two newcomer paths dead-end: email sign-up and keyless MCP.', 'The agent-facing surface (setup prompt, llms.txt, OpenAPI) is strong.'], so: 'The front door for agents is built; it is locked.' },
+  'func': { pts: ['14 easy items × 2 option orders on every decision model OpenRouter serves.', 'All score 100%: easy cases do not separate models.', 'Price per call, tokens and latency do.'], so: 'Drex wins on tokens, loses on speed, ties on accuracy.' },
+  'pos': { pts: ['Most claims hold; the stale ones are dated, not invented.', 'Nace fixed /drex overnight; the home page and the self-measured +10.4 remain.'], so: 'Positioning is honest but unfocused.' },
+  'comp': { pts: ['Drex is top-3 in a field of 18.', 'Rivals win on speed (Jev, Microsoft), price (Microsoft, Liquid) or open weights (Bison).', 'Drex\'s own ground is documents and finance.'], so: 'Drex cannot win every axis; it can own one vertical.' },
+  'trac': { pts: ['Outside usage exists but is small and sits mostly in one finance app.', 'The live developer community is around Kapitsa.', '$26.5M against ~$910M at TypeSafe.'], so: 'Focus is not optional at this funding level.' },
+  'x-fin': { pts: ['Reconciliation rewards calibration: knowing when to send a payment to review.', 'Credit rewards the lender\'s own history: zero-shot is not enough.', 'Routing is a tie: no reason to pay more for it.', 'Zero-shot, one prompt per task, small samples.'], so: 'Drex for Finance has a real, measurable edge: safe automation.' },
+  'games': { sum: 'Catan and poker against Jev, Claude, GPT and bots.', pts: ['Decision models play legal, sensible single moves.', 'They do not plan: little building in Catan, fixed styles in poker.'], so: 'Good demos, weak proof of business value.' },
+  'p-engine': { so: 'Judge Drex by the deals it enables, not by API revenue.' },
+  'p-retired': { so: 'Production teams cannot pin to a moving target; this blocks enterprise trust more than any benchmark.' },
+  'p-price': { so: 'Three prices for one model read as carelessness, and the bill becomes hard to predict.' },
+  'p-license': { so: 'Free for hobbyists, a sales talk for anyone serious, and a human in the loop for credit by design.' },
+  'c-play': { so: 'The core experience is fast and cheap once a key works.' },
+  'c-dash': { so: 'Small stale details tell a developer the product is not maintained.' },
+  'c-logs': { so: 'Without request and model ids, a production issue becomes an email to support.' },
+  'c-cashback': { so: 'Nace knows its rivals and pays to win switchers, but only after sign-up works.' },
+  'd-stale': { so: 'Copy-paste from the docs can hit a retired model; every release needs a docs sweep.' },
+  'd-conf': { so: 'A threshold tuned on one runner breaks on another; for a decision API that is a correctness bug.' },
+  'd-links': { so: 'Minor alone, but agents read the markdown versions, so the agent channel breaks first.' },
+  'd-missing': { so: 'No changelog is the root of the versioning pain.' },
+  'u-402': { so: 'The most literal path to a first call is the one that fails.' },
+  'u-mcp': { so: 'The channel aimed at the biggest audience, coding agents, is the one that does not work.' },
+  'u-agents': { so: 'The agent-facing surface is ahead of rivals; it needs a working free path behind it.' },
+  'f-or': { so: 'On simple decisions models are interchangeable; differentiation needs hard, domain cases.' },
+  'f-cost': { so: 'Drex\'s price edge is token efficiency, not list price.' },
+  'f-latency': { so: 'Fine for back-office decisions, weak for real-time agents.' },
+  'pos-1': { so: 'Removing “#1” from /drex was right; finishing on the home page costs nothing.' },
+  'pos-2': { so: 'Lead with the independent +6.4 and document decisions, not the self-measured +10.4.' },
+  'pos-3': { so: 'The demos sell entertainment while the money is in finance.' },
+  'pos-4': { so: 'A third headline in a year dilutes the message; pick one buyer.' },
+  'pos-5': { so: 'Logos without case studies invite the first question an investor asks.' },
+  'comp-jev': { so: 'Quality alone did not win the market; distribution and launch momentum did.' },
+  'comp-ms': { so: 'Do not fight Microsoft on price; sell the error profile.' },
+  'comp-open': { so: 'Open weights are not a moat while a stronger open model exists.' },
+  't-gh': { so: 'Nace\'s real developer community gathered around Kapitsa: a channel to reuse for Drex.' },
+  't-hf': { so: 'Open weights alone do not create pull.' },
+  't-or': { so: 'The demand that exists is financial; build where it already is.' },
+  't-money': { so: 'Nace cannot outspend TypeSafe; it has to out-focus it.' },
+  't-unit': { so: 'Token pricing is acquisition; margin must come from enterprise contracts.' },
+  'x-recon': { so: 'The value of a calibrated model is knowing when not to act. That is what finance buys.' },
+  'x-credit': { so: 'Sell credit as fine-tuning on the lender\'s outcomes, not zero-shot.' },
+  'x-route': { so: 'Generic routing is a commodity.' },
+  'x-cost': { so: 'Per call Drex sits mid-pack; the business case must rest on errors avoided.' },
+  'x-catan': { so: 'Long-horizon play needs a planner around the model; decisions alone do not plan.' },
+  'x-poker': { so: 'Same prompt, very different risk appetite: choosing a model is choosing a policy.' },
+  'r-1': { so: 'Turns “trust our leaderboard” into “see it on your data”, the strongest argument Drex has.' },
+  'r-2': { so: 'The cheapest fix with the biggest trust gain.' },
+  'r-3': { so: 'Moves Drex from a crowded general leaderboard to the niche where it already wins on safety.' },
+};
+(function own(a) { a.forEach(n => { const o = OWN[n.id]; if (o) { if (o.sum) n.sum = o.sum; if (o.pts) n.pts = o.pts; if (o.so) n.so = o.so; } own(n.kids || []); }); })(TREE);
+// three findings per lens, no repeats across lenses: the short path to present
+const LENS_PICK = { PM: ['u-402', 'p-retired', 'pos-1'], Dev: ['u-mcp', 'd-conf', 'f-latency'], Founder: ['x-recon', 'pos-3', 't-or'],
+  Investor: ['pos-2', 'comp-jev', 't-unit'], Growth: ['u-agents', 't-gh', 'c-cashback'] };
+const LENS_OWN = {
+  PM: ['Insight: the model is good; the experience around releases is not.', 'Risk: a developer who hits a 402 or a retired id does not come back.', 'Move: a release checklist (docs, dashboard, prices, OpenRouter) and a working free path.'],
+  Dev: ['Insight: one call, typed answers, Jev-compatible: easy to adopt.', 'Risk: ids change under you, and the confidence formula is undocumented.', 'Move: pinned versions, a changelog, a documented confidence formula.'],
+  Founder: ['Insight: finance is where Nace earns and where Drex behaves safest.', 'Risk: games, vision and computer use compete for the same small team.', 'Move: one buyer, one benchmark, one demo: finance.'],
+  Investor: ['Insight: +6.4 over Jev, independently confirmed.', 'Risk: usage orders of magnitude below Jev; API pricing cannot cover GPUs.', 'Move: judge Drex by the enterprise deals it unlocks.'],
+  Growth: ['Insight: the only concentrated outside demand is financial.', 'Risk: the funnel breaks at sign-up and at keyless MCP.', 'Move: fix the free path, then reach finance teams with a compare-on-your-data offer.'],
+};
+
 const DID = [
   ['Used Drex as a new developer: sign-up, console, docs, API, MCP', 'console'],
   ['Checked every public claim against independent data', 'pos'],
@@ -590,9 +660,8 @@ const clone = (n, pfx) => ({ ...n, id: pfx + '~' + n.id, orig: n.id, children: k
 
 function build() {
   if (VIEW === 'lens') {
-    const leaves = [...TOPIC.values()].filter(n => n.tags);
-    ROOT.children = Object.entries(LENSES).map(([k, [name, sum]]) => ({ id: 'lens-' + k, title: name, sum,
-      children: leaves.filter(n => n.tags.includes(k) && !(parentTag(n, k))).map(n => clone(n, k)) }));
+    ROOT.children = Object.entries(LENSES).map(([k, [name, sum]]) => ({ id: 'lens-' + k, title: name, sum, pts: LENS_OWN[k],
+      children: LENS_PICK[k].map(id => clone(TOPIC.get(id), k)) }));
   } else ROOT.children = TREE;
   byId.clear(); parentOf.clear(); depthOf.clear();
   (function walk(n, p, d) { byId.set(n.id, n); depthOf.set(n.id, d); if (p) parentOf.set(n.id, p); kids(n).forEach(c => walk(c, n, d + 1)); })(ROOT, null, 0);
@@ -793,7 +862,6 @@ function panel() {
     h += `<table>${kids(n).map(c => `<tr><td><a data-go="${c.id}" style="cursor:pointer">${esc(c.title)}</a></td><td>${esc(c.sum)}</td></tr>`).join('')}</table>`;
   } else if (sel === 'root') {
     h += `<ol class="did">${DID.map(([t, id]) => `<li><a data-go="${id}">${esc(t)}</a></li>`).join('')}</ol>`;
-    h += `<h3>Sections</h3><div class="cards">${kids(n).map(card).join('')}</div>`;
   } else {
     const chips = [];
     if (n.conf) chips.push(`<span class="chip ${CONF[n.conf][0]}">${CONF[n.conf][1]}</span>`);
@@ -804,10 +872,10 @@ function panel() {
     if (n.sum) h += `<p class="sum">${esc(n.sum)}</p>`;
     if (n.vs) h += `<div class="vs"><b>Compared with:</b> ${esc(n.vs[0])}. <b>Why:</b> ${esc(n.vs[1])}.</div>`;
     if (n.pts?.length) h += `<ul class="pts">${n.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
+    if (n.so) h += `<div class="so"><b>So what:</b> ${esc(n.so)}</div>`;
     if (n.tbl) h += table(n.tbl);
     (n.vis || []).forEach(v => h += visual(v));
-    if (kids(n).length) h += `<h3>Inside</h3><div class="cards">${kids(n).map(card).join('')}</div>`;
-    const ev = (n.src || []).map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><span class="u">${esc(dom(u))}</span></li>`)
+    const ev = (n.src || []).filter(([, u], i, a) => a.findIndex(x => x[1] === u) === i).map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><span class="u">${esc(dom(u))}</span></li>`)
       .concat((n.mine || []).map(f => REPO ? `<li><a href="${esc(REPO + '/blob/main/' + f)}" target="_blank" rel="noopener">${esc(f)}</a><span class="u">my code &amp; data</span></li>`
         : `<li><code>${esc(f)}</code><span class="u">my code &amp; data</span></li>`));
     if (ev.length) h += `<h3>Evidence</h3><ul class="src">${ev.join('')}</ul>`;
