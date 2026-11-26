@@ -333,7 +333,7 @@ const TREE = [
 
 { id: 'pos', title: 'Positioning', sum: 'Each claim against independent data and my own runs.',
   tbl: { h: ['Claim', 'Nace says', 'Independent', 'My check'], r: [
-    ['Rank', '#1 (home page; /drex until Nov 26)', 'AA: #3 of 18', 'seen Nov 26–27'],
+    ['Rank', 'home page: #1; /drex FAQ: #3 of 18', 'AA: #3 of 18', 'seen Nov 27'],
     ['Lead over Jev', '+10.4 (own table, v1.2)', '+6.4 on AA and HF final score', 'read both boards'],
     ['Latency', '171–172 ms', 'AA: 283 ms, 15th of 18', '0.66 s vs 0.52 s'],
     ['Price / 1M input', '$0.04 site, $0.03 docs', 'OpenRouter $0.06', 'billed $0.03'],
@@ -344,18 +344,14 @@ const TREE = [
     ['Trusted by', '6 logos', '2 investors, 2 old pilots, 2 unclear', '—']] },
   src: [['Artificial Analysis Decision Index', AA], ['HF Jev Decision Index', HFI], ['nace.ai/drex', 'https://www.nace.ai/drex']],
   kids: [
-  { id: 'pos-1', title: '“#1” removed overnight, Nov 26 → 27', tags: ['PM', 'Growth'], conf: 'high', chk: 'Nov 26, 27',
-    tbl: { h: ['', 'Until Nov 26', 'Nov 27'], r: [['/drex hero', '“#1 on AA (as of Nov 13)”', '“The decision model that sees.”'],
-      ['/drex rank', '#1', 'FAQ: “#3 of 18”'], ['Home page', '“#1 on Decision and Parse Index”', 'unchanged']], lo: [2] }, kids: [
-    { id: 'pos-1-rank', title: 'Rank on AA over time',
-      vis: [{ chart: { t: 'Drex Max rank on the Artificial Analysis Decision Index', x: { t: 'date', ticks: ['2026-11-13', '2026-11-16', '2026-11-20', '2026-11-26'] },
-        y: { min: 1, max: 4, inv: true, ticks: [1, 2, 3, 4], fmt: v => '#' + v }, s: [{ n: 'Drex Max', c: COL['Drex Max'], p: [['2026-11-13', 1], ['2026-11-16', 2], ['2026-11-20', 3], ['2026-11-26', 3]] }],
-        note: 'Nov 13: Nace press release. Nov 16, ~Nov 20: Liquid and Bison release posts. Nov 26: AA and Nace FAQ.' } }],
-      src: [['AA leaderboard', AA], ['Liquid d1.2', 'https://liquid.ai/blog/d1-2'], ['Bison', 'https://labs.baseten.co/articles/bison-1-and-groundhog-1-frontier-american-backbone-decision-models']] },
-    { id: 'pos-1-home', title: 'Home page: still “#1”', vis: [IMG('home-rank', 'nace.ai · ' + CAP('Nov 27'), 'https://www.nace.ai')] },
-    { id: 'pos-1-faq', title: '/drex FAQ: “#3 of 18”',
+  { id: 'pos-1', title: 'Two pages, two ranks', tags: ['PM', 'Growth'], conf: 'high', chk: 'Nov 27',
+    sum: 'The home page says #1. The /drex page says #3 of 18.',
+    tbl: { h: ['Page', 'What it says about rank, Nov 27'], r: [['nace.ai (home)', '“#1 on Decision and Parse Index”, no date'],
+      ['nace.ai/drex (FAQ)', '“ranks #3 of 18 decision models”, as of Nov 26'], ['Artificial Analysis', 'Drex Max v1.1: #3 of 18']], lo: [0] }, kids: [
+    { id: 'pos-1-home', title: 'Home page', vis: [IMG('home-rank', 'nace.ai · ' + CAP('Nov 27'), 'https://www.nace.ai')] },
+    { id: 'pos-1-faq', title: '/drex FAQ',
       vis: [{ quote: 'On the Artificial Analysis Decision Index v2.1, as of Nov 26, 2026, the listed release is Drex Max v1.1, which ranks #3 of 18 decision models with 72.6.', by: 'nace.ai/drex, FAQ, Nov 27' }],
-      src: [['nace.ai/drex', 'https://www.nace.ai/drex']] },
+      src: [['nace.ai/drex', 'https://www.nace.ai/drex'], ['AA leaderboard', AA]] },
   ] },
   { id: 'pos-2', title: 'Strongest true claim: +6.4 over Jev', tags: ['Investor', 'PM'], conf: 'high',
     tbl: { h: ['Index', 'Drex', 'Jev 1.14', 'Gap'], r: [['AA v2.1', '72.6 (Max v1.1)', '66.2', '+6.4'], ['HF, final score', '66.6 (Max v1)', '60.2', '+6.4'],
@@ -372,7 +368,8 @@ const TREE = [
   ] },
   { id: 'pos-4', title: 'Shift to “the model that sees”', tags: ['PM', 'Founder'], conf: 'medium', chk: 'Nov 27',
     pts: ['Focus moves: agents → documents and finance → computer use.'], kids: [
-    { id: 'pos-4-hero', title: 'New hero, Nov 27', vis: [{ quote: 'Drex Max. The decision model that sees. … Drex Max reads screens, images and video.', by: 'nace.ai/drex, Nov 27' }],
+    { id: 'pos-4-hero', title: 'Hero on /drex',
+      tbl: { h: ['Seen', 'Headline'], r: [['Nov 25', '“Drex: the decision model for AI agents”'], ['Nov 27', '“Drex Max. The decision model that sees.” … reads screens, images and video']] },
       pts: ['Hero: screens, images, video; OSWorld-Verified 0.790.'] },
   ] },
   { id: 'pos-5', title: '“Trusted by” is mostly not customers', tags: ['Investor'], conf: 'medium', kids: [
@@ -519,7 +516,7 @@ const TREE = [
 
 { id: 'rec', title: 'Recommendations', sum: 'Drex is a strong decision model. Its edge is safe automation in finance: prove that, not rank.', kids: [
   { id: 'r-1', title: '1. Make “Compare on your own cases” real', tags: ['PM', 'Growth', 'Dev'],
-    tbl: { h: ['', ''], r: [['Today', 'a link to sign-up (added Nov 27)'], ['Pieces that exist', 'Batches, 120% cashback, Jev-compatible API'],
+    tbl: { h: ['', ''], r: [['Today', 'a link to sign-up'], ['Pieces that exist', 'Batches, 120% cashback, Jev-compatible API'],
       ['Metric', 'share who compare and make a paid call within 14 days']] }, kids: [
     { id: 'r-1-flow', title: 'The flow',
       vis: [{ flow: { cols: [[['a', 'Upload 200 past decisions']], [['b', 'Run Drex and your current model']],
@@ -580,7 +577,7 @@ const OWN = {
   'docs': { pts: ['Broad: 202 pages, 1,307 internal links, almost all working.', 'The gap is release hygiene: retired ids, an undocumented formula, no changelog.'], so: 'Docs are written well and maintained badly.' },
   'ux': { pts: ['Two newcomer paths dead-end: email sign-up and keyless MCP.', 'The agent-facing surface (setup prompt, llms.txt, OpenAPI) is strong.'], so: 'The front door for agents is built; it is locked.' },
   'func': { pts: ['14 easy items × 2 option orders on every decision model OpenRouter serves.', 'All score 100%: easy cases do not separate models.', 'Price per call, tokens and latency do.'], so: 'Drex wins on tokens, loses on speed, ties on accuracy.' },
-  'pos': { pts: ['Most claims hold; the stale ones are dated, not invented.', 'Nace fixed /drex overnight; the home page and the self-measured +10.4 remain.'], so: 'Positioning is honest but unfocused.' },
+  'pos': { pts: ['Most claims hold; the stale ones are dated, not invented.', 'Two Nace pages disagree on rank, and the +10.4 headline is self-measured.'], so: 'Positioning is honest but unfocused.' },
   'comp': { pts: ['Drex is top-3 in a field of 18.', 'Rivals win on speed (Jev, Microsoft), price (Microsoft, Liquid) or open weights (Bison).', 'Drex\'s own ground is documents and finance.'], so: 'Drex cannot win every axis; it can own one vertical.' },
   'trac': { pts: ['Outside usage exists but is small and sits mostly in one finance app.', 'The live developer community is around Kapitsa.', '$26.5M against ~$910M at TypeSafe.'], so: 'Focus is not optional at this funding level.' },
   'x-fin': { pts: ['Reconciliation rewards calibration: knowing when to send a payment to review.', 'Credit rewards the lender\'s own history: zero-shot is not enough.', 'Routing is a tie: no reason to pay more for it.', 'Zero-shot, one prompt per task, small samples.'], so: 'Drex for Finance has a real, measurable edge: safe automation.' },
@@ -603,7 +600,7 @@ const OWN = {
   'f-or': { so: 'On simple decisions models are interchangeable; differentiation needs hard, domain cases.' },
   'f-cost': { so: 'Drex\'s price edge is token efficiency, not list price.' },
   'f-latency': { so: 'Fine for back-office decisions, weak for real-time agents.' },
-  'pos-1': { so: 'Removing “#1” from /drex was right; finishing on the home page costs nothing.' },
+  'pos-1': { so: 'Small, but it is the first thing a skeptical reader checks. One source of truth: a date next to every rank.' },
   'pos-2': { so: 'Lead with the independent +6.4 and document decisions, not the self-measured +10.4.' },
   'pos-3': { so: 'The demos sell entertainment while the money is in finance.' },
   'pos-4': { so: 'A third headline in a year dilutes the message; pick one buyer.' },
@@ -628,7 +625,7 @@ const OWN = {
 };
 (function own(a) { a.forEach(n => { const o = OWN[n.id]; if (o) { if (o.sum) n.sum = o.sum; if (o.pts) n.pts = o.pts; if (o.so) n.so = o.so; } own(n.kids || []); }); })(TREE);
 // three findings per lens, no repeats across lenses: the short path to present
-const LENS_PICK = { PM: ['u-402', 'p-retired', 'pos-1'], Dev: ['u-mcp', 'd-conf', 'f-latency'], Founder: ['x-recon', 'pos-3', 't-or'],
+const LENS_PICK = { PM: ['u-402', 'p-retired', 'p-price'], Dev: ['u-mcp', 'd-conf', 'f-latency'], Founder: ['x-recon', 'pos-3', 't-or'],
   Investor: ['pos-2', 'comp-jev', 't-unit'], Growth: ['u-agents', 't-gh', 'c-cashback'] };
 const LENS_OWN = {
   PM: ['Insight: the model is good; the experience around releases is not.', 'Risk: a developer who hits a 402 or a retired id does not come back.', 'Move: a release checklist (docs, dashboard, prices, OpenRouter) and a working free path.'],
