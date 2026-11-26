@@ -1,0 +1,225 @@
+{
+ "date": "2026-11-27 01:54",
+ "summary": {
+  "nace-ai/drex-max": {
+   "credit": {
+    "auc": 0.577,
+    "brier": 0.272,
+    "acc@0.5": 0.585,
+    "cost_per_app": 0.74,
+    "approved": 0.115,
+    "mean_p_bad": 0.469
+   },
+   "routing": {
+    "acc": 0.762,
+    "n": 160
+   },
+   "recon": {
+    "acc": 0.69,
+    "by_kind": {
+     "ref": 1.0,
+     "name_amount": 1.0,
+     "wire_fee": 0.0,
+     "discount": 0.4,
+     "typo": 0.53,
+     "none": 1.0
+    },
+    "auto_posted_at_0.9": 0.47,
+    "wrong_auto_posts": 0,
+    "wrong_posts_any_confidence": 0,
+    "sent_to_review_with_a_match": 31
+   },
+   "ops": {
+    "median_s": 0.683,
+    "tokens": 330,
+    "usd_per_1M_calls": 19.8,
+    "resolved": [
+     "nace-ai/drex-max-20261016"
+    ],
+    "errors": 0
+   }
+  },
+  "nace-ai/drex-max-finance": {
+   "credit": {
+    "auc": 0.584,
+    "brier": 0.23,
+    "acc@0.5": 0.615,
+    "cost_per_app": 0.695,
+    "approved": 0.01,
+    "mean_p_bad": 0.416
+   },
+   "routing": {
+    "acc": 0.812,
+    "n": 160
+   },
+   "recon": {
+    "acc": 0.77,
+    "by_kind": {
+     "ref": 1.0,
+     "name_amount": 1.0,
+     "wire_fee": 0.0,
+     "discount": 0.47,
+     "typo": 1.0,
+     "none": 1.0
+    },
+    "auto_posted_at_0.9": 0.59,
+    "wrong_auto_posts": 0,
+    "wrong_posts_any_confidence": 1,
+    "sent_to_review_with_a_match": 22
+   },
+   "ops": {
+    "median_s": 0.754,
+    "tokens": 327,
+    "usd_per_1M_calls": 19.62,
+    "resolved": [
+     "nace-ai/drex-max-finance-20261110"
+    ],
+    "errors": 0
+   }
+  },
+  "typesafe/jev-1.14": {
+   "credit": {
+    "auc": 0.539,
+    "brier": 0.362,
+    "acc@0.5": 0.515,
+    "cost_per_app": 0.715,
+    "approved": 0.26,
+    "mean_p_bad": 0.489
+   },
+   "routing": {
+    "acc": 0.819,
+    "n": 160
+   },
+   "recon": {
+    "acc": 0.79,
+    "by_kind": {
+     "ref": 1.0,
+     "name_amount": 1.0,
+     "wire_fee": 0.0,
+     "discount": 0.93,
+     "typo": 0.67,
+     "none": 1.0
+    },
+    "auto_posted_at_0.9": 0.45,
+    "wrong_auto_posts": 0,
+    "wrong_posts_any_confidence": 4,
+    "sent_to_review_with_a_match": 17
+   },
+   "ops": {
+    "median_s": 0.683,
+    "tokens": 567,
+    "usd_per_1M_calls": 23.81,
+    "resolved": [
+     "typesafe/jev-1.14-20261014"
+    ],
+    "errors": 0
+   }
+  },
+  "microsoft/microsoft-decision-1.1": {
+   "credit": {
+    "auc": 0.58,
+    "brier": 0.325,
+    "acc@0.5": 0.555,
+    "cost_per_app": 0.67,
+    "approved": 0.185,
+    "mean_p_bad": 0.526
+   },
+   "routing": {
+    "acc": 0.819,
+    "n": 160
+   },
+   "recon": {
+    "acc": 0.79,
+    "by_kind": {
+     "ref": 1.0,
+     "name_amount": 1.0,
+     "wire_fee": 0.0,
+     "discount": 0.73,
+     "typo": 1.0,
+     "none": 0.87
+    },
+    "auto_posted_at_0.9": 0.55,
+    "wrong_auto_posts": 12,
+    "wrong_posts_any_confidence": 17,
+    "sent_to_review_with_a_match": 4
+   },
+   "ops": {
+    "median_s": 0.712,
+    "tokens": 275,
+    "usd_per_1M_calls": 11.55,
+    "resolved": [
+     "microsoft/microsoft-decision-1.1-20261117"
+    ],
+    "errors": 0
+   }
+  },
+  "liquid/d1.2-ultra": {
+   "credit": {
+    "auc": 0.563,
+    "brier": 0.269,
+    "acc@0.5": 0.56,
+    "cost_per_app": 0.7,
+    "approved": 0.005,
+    "mean_p_bad": 0.504
+   },
+   "routing": {
+    "acc": 0.819,
+    "n": 160
+   },
+   "recon": {
+    "acc": 0.77,
+    "by_kind": {
+     "ref": 1.0,
+     "name_amount": 1.0,
+     "wire_fee": 0.0,
+     "discount": 0.47,
+     "typo": 1.0,
+     "none": 1.0
+    },
+    "auto_posted_at_0.9": 0.55,
+    "wrong_auto_posts": 0,
+    "wrong_posts_any_confidence": 3,
+    "sent_to_review_with_a_match": 20
+   },
+   "ops": {
+    "median_s": 0.738,
+    "tokens": 261,
+    "usd_per_1M_calls": 10.96,
+    "resolved": [
+     "liquid/d1.2-ultra-20261116"
+    ],
+    "errors": 0
+   }
+  },
+  "baseline: logistic regression (800 train)": {
+   "credit": {
+    "auc": 0.814,
+    "brier": 0.153,
+    "acc@0.5": 0.785,
+    "cost_per_app": 0.49,
+    "approved": 0.395,
+    "mean_p_bad": 0.294
+   }
+  },
+  "always approve": {
+   "credit": {
+    "auc": 0.5,
+    "brier": 0.295,
+    "acc@0.5": 0.705,
+    "cost_per_app": 1.475,
+    "approved": 1.0,
+    "mean_p_bad": 0.0
+   }
+  },
+  "always decline": {
+   "credit": {
+    "auc": 0.5,
+    "brier": 0.705,
+    "acc@0.5": 0.295,
+    "cost_per_app": 0.705,
+    "approved": 0.0,
+    "mean_p_bad": 1.0
+   }
+  }
+ }
+}
