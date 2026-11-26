@@ -46,6 +46,12 @@
   .how b { color: var(--ink2); font-weight: 600; }
   .so { font-size: 1em; background: var(--accent-bg); border-radius: 8px; padding: .5em .8em; margin: .1em 0 1em; }
   .so b { color: var(--accent); font-weight: 650; }
+  dl.case { display: grid; grid-template-columns: 118px 1fr; margin: .1em 0 1em; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; font-size: .93em; background: #fff; }
+  dl.case dt { background: #f5f5f1; color: var(--ink2); font-weight: 650; padding: .45em .8em; border-bottom: 1px solid #ecece7; }
+  dl.case dd { margin: 0; padding: .45em .9em; border-bottom: 1px solid #f0f0eb; line-height: 1.45; }
+  dl.case dt:nth-last-of-type(1), dl.case dd:last-child { border-bottom: 0; }
+  dl.case dt.m, dl.case dd.m { background: var(--accent-bg); }
+  dl.case dt.m { color: var(--accent); }
   h4.eh { font-size: .95em; font-weight: 650; margin: 1.2em 0 .45em; padding-top: .8em; border-top: 1px solid var(--line); }
   .node:hover .box { fill: var(--accent-bg); }
   .node.d0:hover .box { fill: #2c2c2c; }
@@ -806,6 +812,98 @@ const ADD = {
   const e = EVID[n.id]; if (e) { n.tbl = e.tbl; n.tblTitle = e.t; }
   const d = ADD[n.id]; if (d) { if (d.vis) n.vis = (n.vis || []).concat(d.vis); if (d.src) n.src = (n.src || []).concat(d.src); }
   ev(n.kids || []); }); })(TREE);
+/* recommendations and opportunity findings: why / problem / who does it / proof (/ metric) */
+const S_ = {
+  vp: ['Nace: VP of Product posting', 'https://www.nace.ai/careers/6990a982-8e10-49f1-bc0e-2dc906d892c9'],
+  gem: ['Gemini API: billing and free tier', 'https://ai.google.dev/gemini-api/docs/billing'],
+  cf: ['Cloudflare Workers AI pricing', 'https://developers.cloudflare.com/workers-ai/platform/pricing/'],
+  ant: ['Anthropic: model deprecations', 'https://platform.claude.com/docs/en/about-claude/model-deprecations'],
+  oai: ['OpenAI: deprecations', 'https://developers.openai.com/api/docs/deprecations'],
+  rfc: ['RFC 9745: Deprecation header', 'https://www.rfc-editor.org/rfc/rfc9745'],
+  antEval: ['Anthropic: evaluation tool', 'https://docs.anthropic.com/en/docs/test-and-evaluate/eval-tool'],
+  oaiEval: ['OpenAI: evals', 'https://developers.openai.com/api/docs/guides/evals'],
+  fb: ['FinanceBench (arXiv 2311.11944)', 'https://arxiv.org/abs/2311.11944v1'],
+  vals: ['Vals AI: Finance Agent', 'https://vals.ai/benchmarks/finance_agent'],
+  antErr: ['Anthropic: errors and request-id', 'https://docs.anthropic.com/en/api/errors'],
+  oaiDbg: ['OpenAI: API overview, request ids', 'https://developers.openai.com/api/reference/overview'],
+  mcpDoc: ['Docs: Remote MCP server', 'https://console.nace.ai/docs/developer-tools/hosted-mcp'],
+  quick: ['Docs: Quickstart', DOCS + '/quickstart'],
+  retired: ['Docs: retired models', DOCS + '/reference/models#retired-models'],
+};
+const MCP_OUT = `POST https://console.nace.ai/mcp   tools/call decide   (no key)
+
+isError: true
+"The free tier is not available right now. Ask the user to create a
+ free Drex API key … Then call this tool again."`;
+const OR_IDS = `$ curl -s "https://openrouter.ai/api/v1/models?output_modalities=decisions" \\
+    | jq -r '.data[].id' | grep -E 'nace-ai|typesafe'
+nace-ai/drex-max-finance
+nace-ai/drex-max
+typesafe/jev-1.14
+nace-ai/drex-v2.0
+nace-ai/drex-v1.5
+~typesafe/jev-latest
+typesafe/jev-1.13        # the previous Jev stays pinned`;
+const REC_KIDS = [
+  { id: 'r-1', title: '1. Open the free path', tags: ['PM', 'Growth', 'Dev'], sum: 'Strongest and cheapest: switch on what is already built.',
+    case: [['Why', 'Nace\'s own goal: “the path from developer and self-serve adoption to enterprise deals”.'],
+      ['Problem', 'Email sign-up starts at $0, so the first call returns 402. Keyless MCP answered “free tier not available” three times.'],
+      ['Who does it', 'Gemini API: free tier without a card. Cloudflare Workers AI: 10,000 free neurons a day. OpenRouter: free models.'],
+      ['Proof', 'The Quickstart rule and my live MCP call below.'], ['Metric', 'Share of sign-ups with a successful first call within 24 hours.']],
+    vis: [{ img: 'docs-quick', cap: 'Docs · Quickstart', u: DOCS + '/quickstart' }, { h: 'Live call, no key' }, { code: MCP_OUT }], src: [S_.vp, S_.gem, S_.cf, S_.quick, S_.mcpDoc] },
+  { id: 'r-2', title: '2. A pinned version is a contract', tags: ['Dev', 'PM'], sum: 'Strong: the whole industry does it.',
+    case: [['Why', 'Contracts start at $100K a year. A request to a retired id is answered by a newer version at its price, so behaviour changes silently.'],
+      ['Problem', 'Six ids retired in two months, two on consecutive days. Retired ids appear 56 times in llms-full.txt.'],
+      ['Who does it', 'Anthropic: at least 60 days\' notice. OpenAI: 6 months for GA models and a shutdown_date in its models API. TypeSafe keeps jev-1.13 pinned. Standard headers: Deprecation (RFC 9745) and Sunset (RFC 8594).'],
+      ['Proof', 'OpenRouter output and the proposed headers below.'], ['Metric', 'Zero version and price mismatches across pages.']],
+    vis: [{ h: 'OpenRouter today' }, { code: OR_IDS }, { h: 'Proposal: headers on a model being retired' },
+      { code: 'HTTP/1.1 200 OK\nDeprecation: true\nSunset: <a date at least 30 days ahead>\nLink: <https://console.nace.ai/docs/changelog>; rel="deprecation"' }],
+    src: [S_.ant, S_.oai, S_.rfc, S_.retired] },
+  { id: 'r-3', title: '3. Compare on your own data', tags: ['PM', 'Growth', 'Dev'], sum: 'Medium-strong: cheap to build; the impact needs measuring.',
+    case: [['Why', 'Nace already pays switchers up to $1,000 (120% cashback). A result on their own data lowers that cost. The “Compare on your own cases” button already exists and leads to sign-up.'],
+      ['Problem', 'Ranks move: #1 to #3 in two weeks. Results differ by task: Drex Max was last on routing (76%) yet made no wrong postings in reconciliation.'],
+      ['Who does it', 'Anthropic Console: Evaluate, test cases from CSV, side by side. OpenAI: datasets and evals on your own data. Nace already has a Braintrust integration (pre-release) and an open promptfoo PR.'],
+      ['Proof', 'My fin_bench.py is a prototype: 460 calls per model, about $0.05, four minutes.'], ['Metric', 'A paid call within 14 days of a comparison.']],
+    vis: [{ h: 'The flow' }, { flow: { cols: [[['a', 'Upload 200 past decisions']], [['b', 'Run Drex and your current model']],
+      [['c', 'Report: accuracy · Brier · cost · wrong posts']], [['d', 'Paid call within 14 days', 'ok']]], e: [['a', 'b'], ['b', 'c'], ['c', 'd']] } }],
+    src: [S_.antEval, S_.oaiEval, ['Docs: Batches', DOCS + '/guides/batches']], mine: ['fin_bench.py'] },
+  { id: 'r-4', title: '4. Prove finance safety', tags: ['Founder', 'Investor', 'Growth'], sum: 'Strong on why; the evidence base is still small.',
+    case: [['Why', 'Nace\'s money is in finance: customers in finance and audit, contracts from $100K. The largest outside Drex user is a finance app (273M tokens).'],
+      ['Problem', 'Nace claims “77.3 on the Drex Finance Index, 48 held-out sets” but does not publish it. None of the 8 demos is about finance.'],
+      ['Who does it', 'Finance AI earns trust with vertical benchmarks: FinanceBench (Patronus, 10,231 questions) and Vals AI Finance Agent (built with banks, hedge funds and PE).'],
+      ['Proof', 'My reconciliation test: 0 wrong postings for Drex for Finance vs 12 for Microsoft (synthetic, 100 cases). Zero-shot credit is near chance, so a benchmark also shows gaps.'],
+      ['Metric', 'Finance teams making 1,000+ calls a week.']],
+    vis: [{ img: 'drex-family', cap: 'nace.ai/drex · the unpublished index', u: 'https://www.nace.ai/drex' },
+      { h: 'My reconciliation test' }, { tbl: { h: ['Model', 'Auto-posted', 'Wrong posts'], r: [['Drex for Finance', '59%', '0'], ['Microsoft-Decision-1.1', '55%', '12']], hl: [0] } }],
+    src: [S_.fb, S_.vals], mine: ['fin-bench/summary.md'] },
+  { id: 'r-5', title: 'Small fixes', sum: 'Hygiene, not strategy: cheap and visible.',
+    tbl: { h: ['Fix', 'Where it shows'], r: [['One price everywhere', '$0.03 · $0.04 · $0.06'], ['A date next to every rank', 'home #1, /drex #3'],
+      ['Case studies instead of logos', '6 logos, 0 case studies'], ['Cross-promote Drex in Kapitsa', '893 vs 163 stars'], ['Reply to GitHub issues', '#16 and PR #17 waiting']] } },
+];
+const REC = TREE.find(g => g.id === 'rec');
+REC.sum = 'Four moves, cheapest first.'; REC.pts = ['1–2 switch on what already exists: days.', '3–4 prove the finance edge: weeks to a quarter.'];
+REC.tblTitle = 'The plan'; REC.tbl = { h: ['#', 'Move', 'Effort', 'Metric'], r: [['1', 'Open the free path', 'days', 'first call within 24 h'],
+  ['2', 'Pinned version = contract', 'days', '0 mismatches'], ['3', 'Compare on your own data', 'weeks', 'paid call in 14 days'], ['4', 'Prove finance safety', 'a quarter', '1,000+ calls a week']] };
+REC.vis = [{ h: 'Who already does it' }, { tbl: { h: ['#', 'Who already does it'], r: [['1', 'Gemini API, Cloudflare Workers AI, OpenRouter'], ['2', 'Anthropic, OpenAI, TypeSafe (Jev)'],
+  ['3', 'Anthropic Console, OpenAI evals'], ['4', 'FinanceBench, Vals AI Finance Agent']] } }];
+REC.src = [S_.gem, S_.cf, S_.ant, S_.oai, S_.antEval, S_.oaiEval, S_.fb, S_.vals];
+REC.kids = REC_KIDS;
+const FIND_CASE = {
+  'p-retired': { case: [['Why', 'Production code pins a model id; a silent swap changes answers and price.'],
+      ['Problem', 'Six ids retired in two months, two on consecutive days, with no advance notice that I found.'],
+      ['Who does it', 'Anthropic: at least 60 days\' notice. OpenAI: 6 months for GA models. TypeSafe keeps jev-1.13 pinned next to jev-latest.'],
+      ['Proof', 'The docs table, the timeline and the OpenRouter output below.']], src: [S_.ant, S_.oai] },
+  'u-402': { case: [['Why', 'The first call is the activation moment.'], ['Problem', 'Quickstart step 1 is email; email accounts start at $0, so the first call returns 402.'],
+      ['Who does it', 'Gemini API: free tier with no card. Cloudflare Workers AI: 10,000 free neurons a day.'], ['Proof', 'The Quickstart text and the sign-up paths below.']], src: [S_.gem, S_.cf] },
+  'u-mcp': { case: [['Why', 'Coding agents could adopt Drex without a person signing up.'], ['Problem', 'decide without a key returned “free tier not available” on three tries.'],
+      ['Who does it', 'Gemini API and OpenRouter: free usage with a free key.'], ['Proof', 'The docs promise and the live call below.']], src: [S_.gem] },
+  'c-logs': { case: [['Why', 'Support needs to trace one call; teams need to see which model answered.'], ['Problem', 'No request id, no requested model id; cost always shows “<$0.01”.'],
+      ['Who does it', 'Anthropic returns a request-id on every response. OpenAI returns x-request-id and recommends logging it.'], ['Proof', 'The fields of a usage row below.']], src: [S_.antErr, S_.oaiDbg] },
+  'd-missing': { case: [['Why', 'Teams plan upgrades from a dated changelog.'], ['Problem', '/docs/changelog returns 404; retirements appear only in a table.'],
+      ['Who does it', 'OpenAI and Anthropic publish deprecation pages with dates; OpenAI\'s models API returns a shutdown_date.'], ['Proof', 'The curl check below.']], src: [S_.oai, S_.ant] },
+};
+(function fc(a) { a.forEach(n => { const c = FIND_CASE[n.id]; if (c) { n.case = c.case; delete n.pts; n.src = (n.src || []).concat(c.src);
+  if (n.id === 'p-retired') n.vis = (n.vis || []).filter(v => !v.timeline); if (n.id === 'u-402') n.vis = (n.vis || []).filter(v => !v.flow); } fc(n.kids || []); }); })(TREE);
 const LENS_TEXT = {
   PM: { sum: 'Good model, quick wins around it.', pts: ['Answers are fast: 205 ms in my run.', 'Pages show three different prices.', 'Opening the free path is the quickest win.'] },
   Dev: { sum: 'Easy to adopt; versioning makes it production-ready.', pts: ['One call, typed answers, Jev-compatible.', 'Six ids retired in two months: pin versions.', 'Logs need request ids.'] },
@@ -832,7 +930,7 @@ const DID = [
   ['I played Catan and poker with Drex, Jev, Claude and GPT.', 'games'],
   ['I mapped the competitors, the traction and the money.', 'g-market'],
   ['I read every finding as a PM, a developer, a founder, an investor and a growth strategist.', '@lens'],
-  ['I wrote three recommendations.', 'rec'],
+  ['I wrote four recommendations, each with why, problem, who does it and proof.', 'rec'],
 ];
 
 /* ------------------------------------------------------------------ model */
@@ -1063,6 +1161,7 @@ function panel() {
     if (n.vs) h += `<div class="vs"><b>Compared with</b> ${esc(n.vs[0])}: ${esc(n.vs[1])}.</div>`;
     if (n.pts?.length) h += (n.how ? '<h3>What I found</h3>' : '') + `<ul class="pts">${n.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
     if (n.so) h += `<div class="so"><b>Why it matters:</b> ${esc(n.so)}</div>`;
+    if (n.case) h += `<dl class="case">${n.case.map(([k, v]) => `<dt class="${k === 'Metric' ? 'm' : ''}">${esc(k)}</dt><dd class="${k === 'Metric' ? 'm' : ''}">${esc(v)}</dd>`).join('')}</dl>`;
     const vis = (n.vis || []).filter(v => !v.pts);
     const cells = []; let title = '';
     if (n.tbl) cells.push({ v: { tbl: n.tbl } });
