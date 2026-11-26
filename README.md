@@ -5,7 +5,7 @@ developer experience, functionality, positioning, competitors, traction, and my 
 Not affiliated with Nace.AI.
 
 **Read it:** open [`index.html`](index.html) in a browser, or the [hosted page](https://alyasska.github.io/drex-teardown/).
-One HTML file (~75 KB); screenshots of the pages it cites are in [`img/`](img) (captured 27 Nov 2026) and load on demand.
+One self-contained HTML file (~100 KB, works offline): tree on the left, findings with tables, line graphs and quotes on the right.
 Keys: ↑ ↓ move, → open, ← back, N / P next / previous, L topic / lens view, Esc closes a zoomed screenshot.
 
 ## My tests
