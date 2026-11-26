@@ -5,7 +5,8 @@ developer experience, functionality, positioning, competitors, traction, and my 
 Not affiliated with Nace.AI.
 
 **Read it:** open [`index.html`](index.html) in a browser, or the [hosted page](https://alyasska.github.io/drex-teardown/).
-One file, no dependencies. Keys: ↑ ↓ move, → open, ← back, N / P next / previous, L topic / lens view.
+One HTML file (~75 KB); screenshots of the pages it cites are in [`img/`](img) (captured 27 Nov 2026) and load on demand.
+Keys: ↑ ↓ move, → open, ← back, N / P next / previous, L topic / lens view, Esc closes a zoomed screenshot.
 
 ## My tests
 

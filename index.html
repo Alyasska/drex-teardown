@@ -83,11 +83,49 @@
   ul.src a:hover { text-decoration: underline; }
   ul.src .u { color: var(--muted); font-size: .85em; margin-left: .45em; }
   ul.src code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 .35em; }
-  .chart { margin: .2em 0 .9em; }
-  .chart .lg { display: flex; gap: 1.2em; font-size: .85em; color: var(--ink2); margin-bottom: .2em; }
-  .chart .lg i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: .4em; }
+  .chart, .flow, .tl { margin: .3em 0 1em; border: 1px solid var(--line); border-radius: 10px; padding: .7em .9em .5em; background: #fff; }
+  .chart .ct { font-size: .88em; font-weight: 600; color: var(--ink); margin-bottom: .2em; }
+  .chart .lg { display: flex; flex-wrap: wrap; gap: .3em 1em; font-size: .8em; color: var(--ink2); margin-bottom: .3em; }
+  .chart .lg i { display: inline-block; width: 14px; height: 2.5px; border-radius: 2px; vertical-align: middle; margin-right: .4em; }
   .chart svg text { font-size: 11px; fill: var(--muted); }
-  .chart svg text.end { fill: var(--ink); font-weight: 600; }
+  .chart svg text.end { fill: var(--ink); font-weight: 600; font-size: 11.5px; }
+  .chart svg text.ax { fill: var(--ink2); }
+  .chart .cn { font-size: .78em; color: var(--muted); margin-top: .2em; }
+  .flow .fb rect { fill: #fff; stroke: #d6d6cf; }
+  .flow .fb.ok rect { fill: var(--good-bg); stroke: #7fbf8a; }
+  .flow .fb.bad rect { fill: var(--warn-bg); stroke: #d9b779; }
+  .flow .fb text { font-size: 11.5px; fill: var(--ink); }
+  .tl .tl-d { font-size: 11px; fill: var(--muted); }
+  .tl .tl-t { font-size: 12px; fill: var(--ink); font-weight: 600; }
+  .tl .tl-g { font-size: 10.5px; fill: var(--muted); font-weight: 600; }
+  .tl .tl-g.hot { fill: #c0392b; }
+  .card .th table.mini { width: 100%; margin: 0; font-size: 9.5px; line-height: 1.25; padding: 4px 8px; }
+  .card .th table.mini td { border-bottom: 1px solid var(--line); padding: 2px 6px 2px 0; font-weight: 400; color: var(--ink2);
+         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+  figure.shot { margin: .3em 0 1em; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  figure.shot img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  figure.shot figcaption { font-size: .78em; padding: .35em .7em; border-top: 1px solid var(--line); background: var(--bg); }
+  figure.shot figcaption a { color: var(--muted); text-decoration: none; }
+  figure.shot figcaption a:hover { color: var(--accent); }
+  pre.code { font: .82em/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background: #1d1f21; color: #e6e6e3; border-radius: 10px;
+             padding: .85em 1em; margin: .3em 0 1em; white-space: pre-wrap; }
+  blockquote.q { font-size: 1.15em; line-height: 1.45; border-left: 3px solid var(--accent); padding: .3em 0 .3em 1em; margin: .4em 0 1em; }
+  blockquote.q cite { display: block; font-size: .72em; color: var(--muted); font-style: normal; margin-top: .5em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .6em; }
+  .card { font: inherit; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 0; cursor: pointer;
+          overflow: hidden; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(37,125,224,.13); }
+  .card .th { height: 82px; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .card .th > img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .card .th .chart, .card .th .flow, .card .th .tl { border: 0; padding: 3px 6px; margin: 0; width: 100%; background: transparent; }
+  .card .th .ct, .card .th .lg, .card .th .cn { display: none; }
+  .card .th svg { display: block; width: 100%; height: 74px; }
+  .card .kind { font-size: .72em; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .card .tt { font-size: .88em; font-weight: 550; padding: .5em .65em .55em; color: var(--ink); line-height: 1.3; }
+  .card .cnt { font-size: .75em; color: var(--muted); padding: 0 .65em .55em; margin-top: -.35em; }
+  #lb { position: fixed; inset: 0; background: rgba(20,20,20,.82); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; }
+  #lb.on { display: flex; }
+  #lb img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
   #keys { position: fixed; right: 14px; bottom: 10px; font-size: 11.5px; color: var(--ink2); background: rgba(255,255,255,.72);
           border: 1px solid var(--line); border-radius: 8px; padding: .35em .7em; opacity: .38; transition: opacity .25s; pointer-events: auto; }
   #keys:hover, #keys.show { opacity: 1; }
@@ -106,6 +144,7 @@
   <div id="treewrap"><svg id="tree" xmlns="http://www.w3.org/2000/svg"></svg></div>
   <div id="panel"></div>
 </main>
+<div id="lb"><img alt=""></div>
 <div id="keys" class="show"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>→</kbd> open · <kbd>←</kbd> back · <kbd>N</kbd>/<kbd>P</kbd> next / previous · <kbd>L</kbd> topic / lens</div>
 
 <script>
@@ -125,110 +164,163 @@ const LENSES = {
   Growth: ['Growth', 'The funnel leaks at sign-up. Outside demand is already financial: market there.'],
 };
 
+const CH = {"roc": {"Drex Max": [[0.0, 0.0], [0.021, 0.017], [0.028, 0.034], [0.043, 0.034], [0.064, 0.051], [0.071, 0.085], [0.078, 0.102], [0.092, 0.102], [0.099, 0.119], [0.121, 0.119], [0.135, 0.136], [0.149, 0.153], [0.199, 0.186], [0.22, 0.237], [0.234, 0.254], [0.284, 0.288], [0.305, 0.339], [0.305, 0.373], [0.319, 0.39], [0.333, 0.407], [0.348, 0.441], [0.362, 0.508], [0.39, 0.508], [0.411, 0.559], [0.454, 0.593], [0.489, 0.644], [0.504, 0.695], [0.518, 0.712], [0.546, 0.712], [0.574, 0.746], [0.61, 0.763], [0.645, 0.763], [0.652, 0.814], [0.681, 0.831], [0.716, 0.864], [0.738, 0.864], [0.766, 0.864], [0.809, 0.864], [0.823, 0.881], [0.865, 0.915], [0.872, 0.932], [0.901, 0.966], [0.929, 0.966], [0.95, 1.0], [0.979, 1.0], [0.993, 1.0], [1.0, 1.0]], "Drex for Finance": [[0.0, 0.0], [0.014, 0.0], [0.028, 0.034], [0.043, 0.051], [0.043, 0.085], [0.057, 0.085], [0.071, 0.085], [0.085, 0.085], [0.099, 0.102], [0.113, 0.102], [0.135, 0.119], [0.149, 0.136], [0.17, 0.153], [0.177, 0.169], [0.191, 0.22], [0.206, 0.237], [0.227, 0.237], [0.234, 0.271], [0.27, 0.339], [0.291, 0.407], [0.298, 0.441], [0.333, 0.475], [0.34, 0.492], [0.397, 0.525], [0.433, 0.542], [0.489, 0.542], [0.532, 0.661], [0.539, 0.712], [0.567, 0.729], [0.61, 0.746], [0.638, 0.746], [0.645, 0.814], [0.667, 0.847], [0.681, 0.864], [0.709, 0.881], [0.73, 0.881], [0.759, 0.881], [0.787, 0.898], [0.837, 0.898], [0.851, 0.915], [0.865, 0.932], [0.872, 0.949], [0.908, 0.983], [0.95, 1.0], [0.965, 1.0], [0.986, 1.0], [1.0, 1.0]], "Jev 1.14": [[0.0, 0.0], [0.014, 0.0], [0.05, 0.0], [0.071, 0.068], [0.113, 0.068], [0.135, 0.085], [0.156, 0.102], [0.17, 0.102], [0.191, 0.153], [0.213, 0.169], [0.227, 0.169], [0.234, 0.169], [0.262, 0.203], [0.27, 0.203], [0.284, 0.22], [0.312, 0.22], [0.333, 0.237], [0.355, 0.237], [0.362, 0.237], [0.376, 0.254], [0.376, 0.271], [0.383, 0.271], [0.397, 0.271], [0.404, 0.271], [0.411, 0.288], [0.418, 0.288], [0.426, 0.288], [0.433, 0.305], [0.433, 0.322], [0.433, 0.356], [0.44, 0.356], [0.44, 0.373], [0.44, 0.39], [0.44, 0.407], [0.447, 0.424], [0.454, 0.441], [0.454, 0.458], [0.454, 0.475], [0.454, 0.492], [0.461, 0.508], [0.461, 0.542], [0.468, 0.542], [0.468, 0.559], [0.489, 0.593], [0.496, 0.593], [0.504, 0.593], [0.518, 0.61], [0.525, 0.61], [0.532, 0.644], [0.532, 0.695], [0.532, 0.712], [0.56, 0.729], [0.56, 0.78], [0.582, 0.78], [0.589, 0.797], [0.596, 0.814], [0.617, 0.847], [0.631, 0.847], [0.66, 0.847], [0.695, 0.847], [0.709, 0.847], [0.723, 0.847], [0.73, 0.864], [0.766, 0.898], [0.78, 0.932], [0.816, 0.932], [0.844, 0.949], [0.858, 0.966], [0.894, 0.966], [0.936, 1.0], [0.95, 1.0], [0.972, 1.0], [0.993, 1.0], [1.0, 1.0]], "Microsoft-Decision-1.1": [[0.0, 0.0], [0.021, 0.017], [0.05, 0.017], [0.064, 0.051], [0.092, 0.051], [0.106, 0.085], [0.106, 0.153], [0.128, 0.169], [0.135, 0.22], [0.156, 0.237], [0.184, 0.237], [0.199, 0.271], [0.213, 0.305], [0.241, 0.305], [0.27, 0.305], [0.298, 0.305], [0.319, 0.322], [0.34, 0.339], [0.348, 0.39], [0.369, 0.407], [0.397, 0.407], [0.418, 0.424], [0.447, 0.424], [0.454, 0.475], [0.461, 0.525], [0.468, 0.576], [0.482, 0.61], [0.489, 0.661], [0.504, 0.695], [0.525, 0.712], [0.546, 0.729], [0.574, 0.729], [0.589, 0.763], [0.617, 0.763], [0.638, 0.78], [0.652, 0.814], [0.674, 0.831], [0.695, 0.847], [0.709, 0.881], [0.73, 0.898], [0.759, 0.898], [0.78, 0.915], [0.809, 0.915], [0.823, 0.949], [0.851, 0.949], [0.879, 0.949], [0.894, 0.983], [0.915, 1.0], [0.943, 1.0], [0.972, 1.0], [1.0, 1.0]], "Liquid d1.2-ultra": [[0.0, 0.0], [0.014, 0.0], [0.014, 0.034], [0.028, 0.034], [0.035, 0.051], [0.05, 0.051], [0.064, 0.051], [0.071, 0.068], [0.078, 0.085], [0.092, 0.085], [0.092, 0.119], [0.099, 0.136], [0.128, 0.136], [0.142, 0.136], [0.163, 0.136], [0.177, 0.136], [0.184, 0.153], [0.191, 0.186], [0.206, 0.186], [0.234, 0.203], [0.234, 0.237], [0.255, 0.254], [0.27, 0.271], [0.284, 0.288], [0.298, 0.288], [0.298, 0.322], [0.312, 0.339], [0.326, 0.339], [0.355, 0.39], [0.362, 0.441], [0.376, 0.458], [0.397, 0.542], [0.447, 0.576], [0.518, 0.627], [0.539, 0.695], [0.56, 0.729], [0.603, 0.729], [0.603, 0.763], [0.61, 0.78], [0.645, 0.78], [0.667, 0.78], [0.688, 0.814], [0.716, 0.814], [0.723, 0.831], [0.73, 0.864], [0.752, 0.864], [0.766, 0.864], [0.787, 0.881], [0.801, 0.881], [0.816, 0.881], [0.837, 0.881], [0.851, 0.881], [0.879, 0.898], [0.887, 0.932], [0.894, 0.949], [0.908, 0.966], [0.922, 0.983], [0.936, 0.983], [0.943, 1.0], [0.957, 1.0], [0.972, 1.0], [0.986, 1.0], [1.0, 1.0]], "Logistic regression": [[0.0, 0.0], [0.0, 0.068], [0.007, 0.119], [0.021, 0.153], [0.021, 0.22], [0.035, 0.254], [0.05, 0.288], [0.057, 0.339], [0.064, 0.39], [0.085, 0.407], [0.092, 0.458], [0.099, 0.508], [0.121, 0.525], [0.135, 0.559], [0.156, 0.576], [0.163, 0.627], [0.184, 0.644], [0.206, 0.661], [0.22, 0.695], [0.248, 0.695], [0.255, 0.746], [0.27, 0.78], [0.291, 0.797], [0.312, 0.814], [0.34, 0.814], [0.369, 0.814], [0.383, 0.847], [0.411, 0.847], [0.433, 0.864], [0.461, 0.864], [0.475, 0.898], [0.504, 0.898], [0.532, 0.898], [0.553, 0.915], [0.567, 0.949], [0.596, 0.949], [0.624, 0.949], [0.652, 0.949], [0.681, 0.949], [0.709, 0.949], [0.723, 0.983], [0.752, 0.983], [0.78, 0.983], [0.809, 0.983], [0.837, 0.983], [0.865, 0.983], [0.887, 1.0], [0.915, 1.0], [0.943, 1.0], [0.972, 1.0], [1.0, 1.0]]}, "recon_wrong": {"Drex Max": [[0.5, 0], [0.6, 0], [0.7, 0], [0.8, 0], [0.85, 0], [0.9, 0], [0.95, 0], [0.97, 0], [0.99, 0]], "Drex for Finance": [[0.5, 1], [0.6, 1], [0.7, 0], [0.8, 0], [0.85, 0], [0.9, 0], [0.95, 0], [0.97, 0], [0.99, 0]], "Jev 1.14": [[0.5, 3], [0.6, 3], [0.7, 2], [0.8, 0], [0.85, 0], [0.9, 0], [0.95, 0], [0.97, 0], [0.99, 0]], "Microsoft-Decision-1.1": [[0.5, 17], [0.6, 15], [0.7, 15], [0.8, 14], [0.85, 14], [0.9, 12], [0.95, 8], [0.97, 8], [0.99, 5]], "Liquid d1.2-ultra": [[0.5, 3], [0.6, 3], [0.7, 2], [0.8, 1], [0.85, 0], [0.9, 0], [0.95, 0], [0.97, 0], [0.99, 0]]}, "recon_auto": {"Drex Max": [[0.5, 54], [0.6, 53], [0.7, 52], [0.8, 48], [0.85, 48], [0.9, 47], [0.95, 46], [0.97, 46], [0.99, 46]], "Drex for Finance": [[0.5, 63], [0.6, 63], [0.7, 61], [0.8, 61], [0.85, 60], [0.9, 59], [0.95, 57], [0.97, 56], [0.99, 49]], "Jev 1.14": [[0.5, 66], [0.6, 58], [0.7, 52], [0.8, 47], [0.85, 45], [0.9, 45], [0.95, 39], [0.97, 35], [0.99, 25]], "Microsoft-Decision-1.1": [[0.5, 79], [0.6, 75], [0.7, 71], [0.8, 62], [0.85, 60], [0.9, 55], [0.95, 45], [0.97, 38], [0.99, 28]], "Liquid d1.2-ultra": [[0.5, 64], [0.6, 64], [0.7, 63], [0.8, 61], [0.85, 60], [0.9, 55], [0.95, 48], [0.97, 44], [0.99, 37]]}, "catan": {"Drex Max": [[4, 25.0], [8, 25.0], [12, 25.0], [16, 31.2], [20, 30.0], [24, 29.2], [28, 32.1], [32, 31.2], [36, 30.6], [40, 30.0], [44, 29.5], [48, 27.1], [52, 25.0], [56, 26.8], [60, 25.0], [64, 25.0], [68, 25.0], [72, 27.8], [76, 28.9], [80, 28.8], [84, 27.4], [88, 26.1], [92, 26.1], [96, 26.0], [100, 27.0], [104, 26.9]], "Jev 1.14": [[4, 50.0], [8, 25.0], [12, 33.3], [16, 31.2], [20, 40.0], [24, 37.5], [28, 35.7], [32, 31.2], [36, 33.3], [40, 30.0], [44, 27.3], [48, 27.1], [52, 28.8], [56, 26.8], [60, 26.7], [64, 26.6], [68, 26.5], [72, 26.4], [76, 25.0], [80, 25.0], [84, 23.8], [88, 25.0], [92, 25.0], [96, 25.0], [100, 25.0], [104, 26.0]], "ValueFunction bot": [[4, 25.0], [8, 50.0], [12, 41.7], [16, 37.5], [20, 30.0], [24, 33.3], [28, 32.1], [32, 37.5], [36, 36.1], [40, 40.0], [44, 43.2], [48, 45.8], [52, 46.2], [56, 46.4], [60, 48.3], [64, 48.4], [68, 48.5], [72, 45.8], [76, 46.1], [80, 46.2], [84, 48.8], [88, 48.9], [92, 48.9], [96, 49.0], [100, 48.0], [104, 47.1]]}};
 /* ------------------------------------------------------------------ content */
+const COL = { 'Drex Max': '#257de0', 'Drex': '#257de0', 'Jev 1.14': '#f47230', 'Drex for Finance': '#00b894',
+  'Microsoft-Decision-1.1': '#f2a600', 'Liquid d1.2-ultra': '#ee7fac', 'Logistic regression': '#008a17',
+  'ValueFunction bot': '#008a17', 'Kapitsa': '#6a4ce2' };
+const S = (obj, lab) => Object.entries(obj).map(([n, p]) => ({ n, c: COL[n], p, lab: !lab || lab.includes(n) }));
+const IMG = (f, cap, u) => ({ img: f, cap, u });
+const CAP = d => 'captured ' + d;
+
+const WRONGCHART = { chart: { t: 'Wrong auto-posts (of 100) as the confidence bar rises', x: { t: 'num', min: 0.5, max: 0.99, ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 0.99], label: 'auto-post when p ≥' },
+  y: { min: 0, ticks: [0, 5, 10, 15, 20] }, s: S(CH.recon_wrong, ['Microsoft-Decision-1.1', 'Jev 1.14']) } };
+
 const TREE = [
-{ id: 'product', title: 'Product', sum: 'A decision model sold three ways: API, open weights, and inside Nace products.', kids: [
+{ id: 'product', title: 'Product', sum: 'A decision model sold three ways: API, open weights, and inside Nace products.',
+  vis: [IMG('drex-family', 'nace.ai/drex · model family · ' + CAP('Nov 27'), 'https://www.nace.ai/drex')], kids: [
   { id: 'p-engine', title: 'Drex is the engine, not the revenue', tags: ['Founder', 'Investor'], conf: 'high',
-    sum: 'Money comes from enterprise finance and document deals. The API is a funnel.',
-    tbl: { h: ['Where Drex is', 'How it is sold', 'Price'], r: [
-      ['Drex API (Max v1.2, Finance)', 'Self-serve: console, OpenRouter', '$0.03–0.06 / 1M input tokens'],
-      ['Perception / NDI (documents)', 'Self-serve + sales; Drex check free in High', '$3.5–15.5 / 1K pages'],
-      ['Finance agents (audit, credit, reconciliation)', 'Sales only', 'from $100K / year'],
-      ['Fine-tuning, weights on-prem', 'Sales only', 'not published']] },
-    pts: ['CEO, Aug 2026: little money in small-model inference; it is in model updates and customization.'],
-    src: [['Perception', 'https://www.nace.ai/perception'], ['Perception pricing', 'https://console.nace.ai/docs/perception/pricing'],
-      ['Forbes.kz, Jul 2026', 'https://forbes.kz/articles/kak-kazahstanets-vnedryaet-ii-v-sektor-operatsionnyh-finansov-v-ssha-8983c5'],
-      ['CEO interview, Aug 2026', 'https://digitalbusiness.kz/2026-08-26/nasha-kompaniya-mozhet-stoit-bolshe-10-mlrd-bakitzhan-dos-rasskazal-kak-zapustil-startap-nace-ai-v-kremnievoy-doline-i-poluchil-26-5-mln/']] },
+    sum: 'Money comes from enterprise finance and document deals. The API is a funnel.', kids: [
+    { id: 'p-engine-ways', title: 'Four ways Drex reaches money',
+      tbl: { h: ['Where Drex is', 'How it is sold', 'Price'], r: [
+        ['Drex API (Max v1.2, Finance)', 'Self-serve: console, OpenRouter', '$0.03–0.06 / 1M input tokens'],
+        ['Perception / NDI (documents)', 'Self-serve + sales; Drex check free in High', '$3.5–15.5 / 1K pages'],
+        ['Finance agents (audit, credit, reconciliation)', 'Sales only', 'from $100K / year'],
+        ['Fine-tuning, weights on-prem', 'Sales only', 'not published']] },
+      src: [['Perception pricing', 'https://console.nace.ai/docs/perception/pricing'], ['Forbes.kz, Jul 2026', 'https://forbes.kz/articles/kak-kazahstanets-vnedryaet-ii-v-sektor-operatsionnyh-finansov-v-ssha-8983c5']] },
+    { id: 'p-engine-ceo', title: 'CEO: the money is in updates',
+      vis: [{ quote: 'The lion\'s share of the money comes from model updates… You can\'t make much money on inference.', by: 'Nace CEO, interview, Aug 26 2026 (translated)' }],
+      src: [['Interview (digitalbusiness.kz)', 'https://digitalbusiness.kz/2026-08-26/nasha-kompaniya-mozhet-stoit-bolshe-10-mlrd-bakitzhan-dos-rasskazal-kak-zapustil-startap-nace-ai-v-kremnievoy-doline-i-poluchil-26-5-mln/']] },
+  ] },
   { id: 'p-retired', title: 'Six model ids retired in two months', tags: ['Dev', 'PM'], conf: 'high', chk: 'Nov 26',
-    sum: 'Two of them in two days, with no advance notice that I could find.',
-    tbl: { h: ['Model id', 'Retired'], r: [['drex-v1.1', 'Sep 28'], ['drex-v1.0', 'Oct 21'], ['drex-max, drex-v1.5', 'Nov 8'],
-      ['drex-v2.0', 'Nov 24'], ['drex-max-v1.1', 'Nov 25, the day v1.2 shipped']] },
-    pts: ['OpenRouter still serves the Oct 16 Drex Max checkpoint.'],
-    src: [['Docs: retired models', DOCS + '/reference/models#retired-models'], ['Docs: drex-latest policy', DOCS + '/reference/models#versions-and-the-drex-latest-alias'], ['Nace on OpenRouter', 'https://openrouter.ai/nace-ai']] },
+    sum: 'Two in two days, with no advance notice that I could find.', kids: [
+    { id: 'p-retired-time', title: 'Retirement timeline',
+      vis: [{ timeline: [['2026-09-28', 'drex-v1.1'], ['2026-10-21', 'drex-v1.0'], ['2026-11-08', 'drex-max, drex-v1.5'], ['2026-11-24', 'drex-v2.0'], ['2026-11-25', 'drex-max-v1.1', 'v1.2 ships'] ] }],
+      pts: ['OpenRouter still serves the Oct 16 Drex Max checkpoint.'] },
+    { id: 'p-retired-doc', title: 'Docs: the retired table',
+      vis: [IMG('docs-retired', 'console.nace.ai/docs · Models · ' + CAP('Nov 27'), DOCS + '/reference/models#retired-models')] },
+  ] },
   { id: 'p-price', title: 'One model, three prices', tags: ['Dev', 'Growth'], conf: 'high', chk: 'Nov 26',
     tbl: { h: ['Where', 'Drex Max, per 1M input tokens'], r: [['Console, docs', '$0.03 — my call was billed exactly this'],
-      ['nace.ai/drex, blog, /developers', '$0.04'], ['OpenRouter', '$0.06 (Oct 16 checkpoint)']] },
-    src: [['Docs: pricing', DOCS + '/reference/pricing'], ['Blog: Drex Max v1.2', 'https://www.nace.ai/blog/introducing-drex-max-v1-2'], ['OpenRouter: drex-max', OR]] },
+      ['nace.ai/drex, blog, /developers', '$0.04'], ['OpenRouter', '$0.06 (Oct 16 checkpoint)']] }, kids: [
+    { id: 'p-price-docs', title: 'Docs: $0.03', vis: [IMG('docs-price', 'console.nace.ai/docs · Pricing · ' + CAP('Nov 27'), DOCS + '/reference/pricing')] },
+    { id: 'p-price-or', title: 'OpenRouter: $0.06', vis: [IMG('or-drex', 'openrouter.ai/nace-ai/drex-max · ' + CAP('Nov 27'), OR)] },
+  ] },
   { id: 'p-license', title: 'Open weights: free only under $1M', tags: ['Founder', 'Investor', 'Dev'], conf: 'high',
-    pts: ['Open: DLM 8B, Drex 1.5, Drex 2.0 (35B MoE), Max v1. API-only: Max v1.1 and v1.2.',
-      'Commercial use above $1M revenue or $1M raised needs a paid license; price not published.',
-      'The arXiv paper calls all four models open source.'],
-    src: [['Drex 2.0 license', 'https://huggingface.co/nace-ai/drex-v2.0/blob/main/LICENSE'], ['arXiv 2611.07854', 'https://arxiv.org/abs/2611.07854']] },
+    pts: ['Open: DLM 8B, Drex 1.5, Drex 2.0 (35B MoE), Max v1. API-only: Max v1.1 and v1.2.', 'The arXiv paper calls all four models open source.'], kids: [
+    { id: 'p-license-text', title: 'License: $1M cap, human oversight',
+      sum: 'Commercial use stops at $1M revenue or $1M raised. Fully automated credit decisions are not allowed.',
+      vis: [IMG('hf-license', 'huggingface.co/nace-ai/drex-v2.0 · LICENSE · ' + CAP('Nov 27'), 'https://huggingface.co/nace-ai/drex-v2.0/blob/main/LICENSE')],
+      pts: ['Finance fit: auto-post with a review queue, not full automation.'] },
+  ] },
 ] },
 
 { id: 'console', title: 'Console', sum: 'Fast to a first decision, once you have credit.', kids: [
-  { id: 'c-play', title: 'Playground: a decision in 3 clicks', tags: ['Dev'], conf: 'high', chk: 'Nov 26',
-    tbl: { h: ['My run (invoice example)', ''], r: [['Model that answered', 'drex-max-v1.2'], ['Model latency', '205 ms'], ['Round trip', '246 ms'],
-      ['Input tokens', '593'], ['Cost', '$0.0000178 (= $0.03 / 1M)']] },
-    src: [['Playground', 'https://console.nace.ai/dashboard/playground']] },
-  { id: 'c-dash', title: 'Dashboard shows stale state', tags: ['PM'], conf: 'high', chk: 'Nov 26',
-    pts: ['Banner “Drex Max 1.1 is out” while 1.1 is retired.', '“No requests yet” after ~25 requests.',
-      'Showcase answer (price_variance 44%) differs from the live answer (duplicate 84%).'],
-    src: [['Dashboard', 'https://console.nace.ai/dashboard']] },
-  { id: 'c-logs', title: 'Logs too thin to debug', tags: ['Dev'], conf: 'high', chk: 'Nov 26',
-    pts: ['No request_id and no requested model id.', 'Rows are not clickable; cost always shows “<$0.01”.', 'You cannot see that a retired id was served by v1.2.'],
-    src: [['Usage', 'https://console.nace.ai/dashboard/usage']] },
+  { id: 'c-play', title: 'Playground: a decision in 3 clicks', tags: ['Dev'], conf: 'high', chk: 'Nov 26', kids: [
+    { id: 'c-play-run', title: 'My run: 205 ms, $0.0000178',
+      tbl: { h: ['Invoice example', ''], r: [['Model that answered', 'drex-max-v1.2'], ['Model latency', '205 ms'], ['Round trip', '246 ms'],
+        ['Input tokens', '593'], ['Cost', '$0.0000178 (= $0.03 / 1M)']] } },
+    { id: 'c-play-ans', title: 'What came back',
+      vis: [{ code: 'document    invoice      99.7%\nmatches_po  yes           0.05%\nexception   duplicate    83.5%\ndisposition 2.45 on a 0–3 scale' }],
+      src: [['Playground', 'https://console.nace.ai/dashboard/playground']] },
+  ] },
+  { id: 'c-dash', title: 'Dashboard shows stale state', tags: ['PM'], conf: 'high', chk: 'Nov 26', kids: [
+    { id: 'c-dash-t', title: 'Shown vs true',
+      tbl: { h: ['Element', 'Shows', 'True on Nov 26'], r: [['Banner', '“Drex Max 1.1 is out”', '1.1 retired Nov 25'],
+        ['Requests', '“No requests yet”', '~25 requests 12 days earlier'], ['Invoice showcase', 'price_variance 44%', 'live answer: duplicate 84%']], lo: [0, 1, 2] } },
+  ] },
+  { id: 'c-logs', title: 'Logs too thin to debug', tags: ['Dev'], conf: 'high', chk: 'Nov 26', kids: [
+    { id: 'c-logs-t', title: 'What a log row has',
+      tbl: { h: ['Has', 'Missing'], r: [['time, model, source', 'request_id'], ['tokens, latency, status', 'requested model id'], ['CSV export', 'real cost (always “<$0.01”)']] },
+      pts: ['You cannot see that a retired id was served by v1.2.'] },
+  ] },
   { id: 'c-cashback', title: 'Cashback list = your competitor map', tags: ['Growth', 'Investor'], conf: 'high', chk: 'Nov 26',
-    sum: '120% of spend back for 90 days, up to $1,000, for switching from 12 named providers.',
-    pts: ['TypeSafe, Baseten, Celeris, Cloudflare, Fastino, Inception, Liquid AI, OpenAI, Microsoft, Perplexity, Subquadratic, Respan.'],
-    src: [['Cashback', 'https://console.nace.ai/dashboard/switch']] },
+    sum: '120% of spend back for 90 days, up to $1,000, for switching from 12 named providers.', kids: [
+    { id: 'c-cashback-t', title: 'The 12 providers',
+      tbl: { h: ['', '', ''], r: [['TypeSafe', 'Baseten', 'Celeris'], ['Cloudflare', 'Fastino', 'Inception'], ['Liquid AI', 'OpenAI', 'Microsoft'], ['Perplexity', 'Subquadratic', 'Respan']] },
+      src: [['Cashback', 'https://console.nace.ai/dashboard/switch']] },
+  ] },
 ] },
 
 { id: 'docs', title: 'Docs', sum: 'Large and mostly accurate. Drifts after each release.', kids: [
-  { id: 'd-stale', title: 'Retired ids in docs and integrations', tags: ['Dev', 'PM'], conf: 'high', chk: 'Nov 26',
-    pts: ['Errors page, CLI and the TypeSafe migration guide use drex-v2.0 / v1.1.', '7 data integrations (dbt, Snowflake, BigQuery…) default to retired ids.',
-      'Images in integrations need the retired drex-max-v1.1.'],
-    src: [['Errors', DOCS + '/reference/errors'], ['Integration: dbt', 'https://console.nace.ai/docs/integrations/dbt']] },
-  { id: 'd-conf', title: 'Confidence formula undocumented', tags: ['Dev'], conf: 'high', chk: 'Nov 26',
-    tbl: { h: ['', ''], r: [['Docs text', '“the average of the probabilities”'], ['Docs example 0.7183', 'matches formula A from issue #16 (I recomputed it)'],
-      ['Issue #16, PR #17', 'open since Nov 9, no reply']] },
-    src: [['Docs: reading answers', DOCS + '/guides/reading-answers'], ['Issue #16', 'https://github.com/nace-ai/drex-decision-models/issues/16'], ['PR #17', 'https://github.com/nace-ai/drex-decision-models/pull/17']] },
-  { id: 'd-links', title: 'Small breakages', tags: ['Dev'], conf: 'high', chk: 'Nov 26',
-    tbl: { h: ['Checked', 'Result'], r: [['1,307 internal links', '3 broken (missing /docs)'], ['47 external links', 'all 200'],
-      ['Markdown for agents', 'placeholder <SearchExampleOutputCost />, broken bold ×9']] },
-    src: [['pricing.md', DOCS + '/reference/pricing.md'], ['llms-full.txt', 'https://console.nace.ai/llms-full.txt']] },
-  { id: 'd-missing', title: 'No changelog, languages, status link', tags: ['PM', 'Dev'], conf: 'high', chk: 'Nov 26',
-    pts: ['/docs/changelog returns 404.', 'No list of supported languages in 202 pages.', 'status.nace.ai and Discord exist; the docs link to neither.'],
-    src: [['Changelog (404)', 'https://console.nace.ai/docs/changelog'], ['Status page', 'https://status.nace.ai']] },
+  { id: 'd-stale', title: 'Retired ids in docs and integrations', tags: ['Dev', 'PM'], conf: 'high', chk: 'Nov 26', kids: [
+    { id: 'd-stale-t', title: 'Where retired ids remain',
+      tbl: { h: ['Page', 'Retired id used'], r: [['Errors', 'drex-v2.0'], ['CLI: ask-questions', 'drex-v2.0, drex-max-v1.1'], ['Migrate from TypeSafe', 'drex-v2.0'],
+        ['7 data integrations (dbt, Snowflake, BigQuery…)', 'drex-v2.0 or drex-max'], ['Images in integrations', 'drex-max-v1.1 only']] },
+      src: [['Errors', DOCS + '/reference/errors'], ['Integration: dbt', 'https://console.nace.ai/docs/integrations/dbt']] },
+  ] },
+  { id: 'd-conf', title: 'Confidence formula undocumented', tags: ['Dev'], conf: 'high', chk: 'Nov 26', kids: [
+    { id: 'd-conf-gh', title: 'Issue #16: open, no reply', vis: [IMG('gh-16', 'github.com/nace-ai/drex-decision-models/issues/16 · ' + CAP('Nov 27'), 'https://github.com/nace-ai/drex-decision-models/issues/16')],
+      pts: ['PR #17 with the fix: no review since Nov 9.'] },
+    { id: 'd-conf-calc', title: 'Docs example = formula A',
+      vis: [{ code: 'docs text:  confidence = "the average of the probabilities"\ndocs example: p = 0.1572 / 0.3516 / 0.2946 / 0.1966 → 0.7183\n\nformula A (issue #16): 1 − Σ p·|i − mode| / (K − 1)\nmode = level 2;  Σ p·|i − mode| = 0.845;  0.845 / 3 = 0.2817\n1 − 0.2817 = 0.7183   ✓ matches' }],
+      src: [['Docs: reading answers', DOCS + '/guides/reading-answers']] },
+  ] },
+  { id: 'd-links', title: 'Small breakages', tags: ['Dev'], conf: 'high', chk: 'Nov 26', kids: [
+    { id: 'd-links-t', title: 'Link and markdown check',
+      tbl: { h: ['Checked', 'Result'], r: [['1,307 internal links', '3 broken (missing /docs)'], ['47 external links', 'all 200'],
+        ['Markdown for agents', 'placeholder <SearchExampleOutputCost />, broken bold ×9']] },
+      src: [['pricing.md', DOCS + '/reference/pricing.md'], ['llms-full.txt', 'https://console.nace.ai/llms-full.txt']] },
+  ] },
+  { id: 'd-missing', title: 'No changelog, languages, status link', tags: ['PM', 'Dev'], conf: 'high', chk: 'Nov 26', kids: [
+    { id: 'd-missing-t', title: 'What is missing',
+      tbl: { h: ['Item', 'Status'], r: [['Changelog', '/docs/changelog → 404'], ['Supported languages', 'not mentioned in 202 pages'],
+        ['status.nace.ai', 'exists, not linked'], ['Discord', 'exists, not linked']] },
+      src: [['Status page', 'https://status.nace.ai']] },
+  ] },
 ] },
 
 { id: 'ux', title: 'Developer experience', sum: 'Where a new developer drops before the first value.', kids: [
-  { id: 'u-402', title: 'Email sign-up → $0 → 402', tags: ['Growth', 'Dev', 'PM'], conf: 'high',
-    tbl: { h: ['Sign-up path', 'Free $5', 'First call'], r: [['Google', 'yes', '200'], ['GitHub, 30+ days old', 'yes', '200'], ['Verified card', 'yes', '200'],
-      ['Email code (Quickstart step 1)', 'no', '402 insufficient_credit']], lo: [3] },
-    pts: ['The Quickstart offers the email path first.'],
-    src: [['Quickstart', DOCS + '/quickstart'], ['Free balance rules', DOCS + '/reference/pricing#free-balance']] },
-  { id: 'u-mcp', title: 'Keyless MCP does not work', tags: ['Dev', 'Growth'], conf: 'high', chk: 'Nov 13, Nov 26',
-    tbl: { h: ['', ''], r: [['Promised', 'one command, Drex without a key'], ['Nov 13', '“The free tier is not available right now”'],
-      ['Nov 26, two tries', 'same'], ['OAuth /mcp/oauth', '404']] },
-    pts: ['Real path: sign-up and an API key, 6–7 steps.'],
-    src: [['Hosted MCP', 'https://console.nace.ai/docs/developer-tools/hosted-mcp']] },
-  { id: 'u-agents', title: 'Agent onboarding is a strength', tags: ['Growth', 'Dev'], conf: 'high', chk: 'Nov 27',
-    pts: ['“Copy setup prompt” and a Human / Machine view on /drex.', 'llms.txt, llms-full.txt and OpenAPI are published.', 'API is wire-compatible with Jev: switching is 3 environment variables.'],
-    src: [['nace.ai/drex', 'https://www.nace.ai/drex'], ['llms.txt', 'https://console.nace.ai/llms.txt'], ['Migrate from TypeSafe', DOCS + '/guides/migrate-from-typesafe']] },
+  { id: 'u-402', title: 'Email sign-up → $0 → 402', tags: ['Growth', 'Dev', 'PM'], conf: 'high', kids: [
+    { id: 'u-402-flow', title: 'Four sign-up paths',
+      vis: [{ flow: { cols: [[['s', 'console.nace.ai/login']],
+        [['g', 'Google'], ['h', 'GitHub, 30+ days old'], ['c', 'Verified card'], ['e', 'Email code · Quickstart step 1', 'bad']],
+        [['f', '$5 credit', 'ok'], ['z', '$0 balance', 'bad']], [['ok', 'First call: 200', 'ok'], ['ko', 'First call: 402', 'bad']]],
+        e: [['s', 'g'], ['s', 'h'], ['s', 'c'], ['s', 'e'], ['g', 'f'], ['h', 'f'], ['c', 'f'], ['e', 'z'], ['f', 'ok'], ['z', 'ko']] } }] },
+    { id: 'u-402-doc', title: 'Quickstart offers email first',
+      vis: [IMG('docs-quick', 'console.nace.ai/docs · Quickstart · ' + CAP('Nov 27'), DOCS + '/quickstart')] },
+  ] },
+  { id: 'u-mcp', title: 'Keyless MCP does not work', tags: ['Dev', 'Growth'], conf: 'high', chk: 'Nov 13, 26, 27', kids: [
+    { id: 'u-mcp-doc', title: 'Promise: Drex without a key',
+      vis: [IMG('docs-mcp', 'console.nace.ai/docs · Remote MCP server · ' + CAP('Nov 27'), 'https://console.nace.ai/docs/developer-tools/hosted-mcp')] },
+    { id: 'u-mcp-live', title: 'Live call: free tier off',
+      vis: [{ code: 'POST https://console.nace.ai/mcp   tools/call decide   (no key)\n\nisError: true\n"The free tier is not available right now. Ask the user to create a\n free Drex API key … Then add it to this MCP server\'s config as the\n header Authorization: Bearer nace_sk_… Then call this tool again."' }],
+      tbl: { h: ['Date', 'decide without a key'], r: [['Nov 13', 'free tier not available'], ['Nov 26, two tries', 'same'], ['Nov 27', 'same']], lo: [0, 1, 2] },
+      pts: ['Real path: sign-up and an API key, 6–7 steps.'] },
+  ] },
+  { id: 'u-agents', title: 'Agent onboarding is a strength', tags: ['Growth', 'Dev'], conf: 'high', chk: 'Nov 27', kids: [
+    { id: 'u-agents-hero', title: 'Copy setup prompt, Human / Machine',
+      vis: [IMG('drex-hero', 'nace.ai/drex · ' + CAP('Nov 27'), 'https://www.nace.ai/drex')],
+      pts: ['llms.txt, llms-full.txt and OpenAPI are published.', 'Jev-compatible API: switching is 3 environment variables.'],
+      src: [['llms.txt', 'https://console.nace.ai/llms.txt'], ['Migrate from TypeSafe', DOCS + '/guides/migrate-from-typesafe']] },
+  ] },
 ] },
 
 { id: 'func', title: 'Functionality', sum: 'Same 14 questions, both option orders, every decision model on OpenRouter (Nov 26).',
-  vs: ['all decision models served by OpenRouter', 'same endpoint and prompt, so only the model differs'],
-  kids: [
+  vs: ['all decision models served by OpenRouter', 'same endpoint and prompt, so only the model differs'], kids: [
   { id: 'f-or', title: 'Accurate and order-stable', tags: ['Dev'], conf: 'medium', me: true,
-    sum: 'Easy items: everyone scores 100%. The differences are price, speed and tokens.',
-    tbl: { h: ['Model', 'Accuracy', 'Flips (reversed order)', 'Confidence, ambiguous', 'Median, with network', 'Tokens / call'], r: [
-      ['Drex Max', '100%', '0/14', '0.41', '0.66 s', '150'], ['Drex 2.0', '100%', '0/14', '0.57', '0.49 s', '79'],
-      ['Drex for Finance', '100%', '0/14', '0.63', '0.54 s', '147'], ['Jev 1.14', '100%', '0/14', '0.65', '0.52 s', '393'],
-      ['Clef', '100%', '0/14', '0.64', '0.76 s', '222'], ['Clef Flash', '100%', '0/14', '0.37', '0.48 s', '222'],
-      ['Liquid d1.2-ultra', '100%', '1/14', '0.34', '0.46 s', '96'], ['Microsoft-Decision-1.1', '100%', '0/14', '0.77', '0.71 s', '95']], hl: [0] },
-    pts: ['Perplexity Decider and Mercury Decide: listed, but no endpoint.'],
-    mine: ['or_check.py', 'or-check/results.json'] },
-  { id: 'f-cost', title: 'Cheaper than Jev, not the cheapest', tags: ['Investor', 'Growth', 'PM'], conf: 'high', me: true,
-    tbl: { h: ['Model', '$ per 1M calls'], r: [['Microsoft-Decision-1.1', '$3.98'], ['Liquid d1.2-ultra', '$4.02'], ['Drex Max', '$9.00'], ['Jev 1.14', '$16.51'], ['Clef', '$49.00']], hl: [2] },
-    pts: ['Drex reads the same text in 150 tokens, Jev in 393. That is the saving.'],
-    mine: ['or_check.py', 'or-check/results.json'] },
-  { id: 'f-latency', title: 'Slowest of the peers end-to-end', tags: ['Dev'], conf: 'high', me: true,
-    tbl: { h: ['', 'Nace', 'Artificial Analysis', 'My test, with network'], r: [['Drex Max', '171–172 ms', '283 ms, 15th of 18', '0.66 s'],
-      ['Jev 1.14', '196 ms', '92 ms', '0.52 s']] },
-    pts: ['End-to-end gap to Jev in my runs: 12–27%.'],
-    src: [['AA: Drex Max v1.1', 'https://artificialanalysis.ai/decision-models/drex-max-v1-1']], mine: ['or_check.py'] },
+    sum: 'Easy items: everyone scores 100%. The differences are price, speed and tokens.', kids: [
+    { id: 'f-or-t', title: '8 models side by side', me: true,
+      tbl: { h: ['Model', 'Accuracy', 'Flips, reversed order', 'Confidence, ambiguous', 'Median, with network', 'Tokens / call'], r: [
+        ['Drex Max', '100%', '0/14', '0.41', '0.66 s', '150'], ['Drex 2.0', '100%', '0/14', '0.57', '0.49 s', '79'],
+        ['Drex for Finance', '100%', '0/14', '0.63', '0.54 s', '147'], ['Jev 1.14', '100%', '0/14', '0.65', '0.52 s', '393'],
+        ['Clef', '100%', '0/14', '0.64', '0.76 s', '222'], ['Clef Flash', '100%', '0/14', '0.37', '0.48 s', '222'],
+        ['Liquid d1.2-ultra', '100%', '1/14', '0.34', '0.46 s', '96'], ['Microsoft-Decision-1.1', '100%', '0/14', '0.77', '0.71 s', '95']], hl: [0] },
+      pts: ['Perplexity Decider and Mercury Decide: listed, but no endpoint.'], mine: ['or_check.py', 'or-check/results.json'] },
+  ] },
+  { id: 'f-cost', title: 'Cheaper than Jev, not the cheapest', tags: ['Investor', 'Growth', 'PM'], conf: 'high', me: true, kids: [
+    { id: 'f-cost-t', title: '$ per 1M calls', me: true,
+      tbl: { h: ['Model', '$ per 1M calls', 'Tokens for the same text'], r: [['Microsoft-Decision-1.1', '$3.98', '95'], ['Liquid d1.2-ultra', '$4.02', '96'],
+        ['Drex Max', '$9.00', '150'], ['Jev 1.14', '$16.51', '393'], ['Clef', '$49.00', '222']], hl: [2] },
+      pts: ['Drex reads the same text in 150 tokens, Jev in 393. That is the saving.'], mine: ['or-check/results.json'] },
+  ] },
+  { id: 'f-latency', title: 'Slowest of the peers end-to-end', tags: ['Dev'], conf: 'high', me: true, kids: [
+    { id: 'f-latency-t', title: 'Three measurements', me: true,
+      tbl: { h: ['', 'Nace', 'Artificial Analysis', 'My test, with network'], r: [['Drex Max', '171–172 ms', '283 ms, 15th of 18', '0.66 s'],
+        ['Jev 1.14', '196 ms', '92 ms', '0.52 s']] },
+      pts: ['End-to-end gap to Jev in my runs: 12–27%.'],
+      src: [['AA: Drex Max v1.1', 'https://artificialanalysis.ai/decision-models/drex-max-v1-1']], mine: ['or_check.py'] },
+  ] },
 ] },
 
 { id: 'pos', title: 'Positioning', sum: 'Each claim against independent data and my own runs.',
@@ -240,33 +332,45 @@ const TREE = [
     ['Board games vs Jev', '132–76', '—', 'Catan: 27% vs 26%, tie'],
     ['HF index vs Jev 1.13', '61.25 vs 57.96 (public score)', 'final score 52.8 vs 59.2', '—'],
     ['Calibration', 'calibrated probabilities', 'AA Brier 0.160, 5th of 18', 'holds'],
-    ['Keyless MCP', 'one command, no key', '—', 'failed Nov 13 and 26'],
+    ['Keyless MCP', 'one command, no key', '—', 'failed Nov 13, 26, 27'],
     ['Trusted by', '6 logos', '2 investors, 2 old pilots, 2 unclear', '—']] },
   src: [['Artificial Analysis Decision Index', AA], ['HF Jev Decision Index', HFI], ['nace.ai/drex', 'https://www.nace.ai/drex']],
   kids: [
-  { id: 'pos-1', title: '“#1” removed overnight, Nov 26 → 27', tags: ['PM', 'Growth'], conf: 'high', chk: 'Nov 26, Nov 27',
+  { id: 'pos-1', title: '“#1” removed overnight, Nov 26 → 27', tags: ['PM', 'Growth'], conf: 'high', chk: 'Nov 26, 27',
     tbl: { h: ['', 'Until Nov 26', 'Nov 27'], r: [['/drex hero', '“#1 on AA (as of Nov 13)”', '“The decision model that sees.”'],
-      ['/drex rank', '#1', 'FAQ: “#3 of 18”'], ['/drex chart', 'bar chart, Drex first', 'index vs cost, Drex on the frontier'],
-      ['Home page', '“#1 on Decision and Parse Index”', 'unchanged']], lo: [3] },
-    src: [['nace.ai', 'https://www.nace.ai'], ['nace.ai/drex', 'https://www.nace.ai/drex'],
-      ['Press release, Nov 13', 'https://www.businesswire.com/news/home/20261113545014/en/Nace.AIs-Drex-Max-Ranks-No.-1-Among-Decision-Models-on-Artificial-Analysiss-Decision-Index'], ['AA leaderboard', AA]] },
+      ['/drex rank', '#1', 'FAQ: “#3 of 18”'], ['Home page', '“#1 on Decision and Parse Index”', 'unchanged']], lo: [2] }, kids: [
+    { id: 'pos-1-rank', title: 'Rank on AA over time',
+      vis: [{ chart: { t: 'Drex Max rank on the Artificial Analysis Decision Index', x: { t: 'date', ticks: ['2026-11-13', '2026-11-16', '2026-11-20', '2026-11-26'] },
+        y: { min: 1, max: 4, inv: true, ticks: [1, 2, 3, 4], fmt: v => '#' + v }, s: [{ n: 'Drex Max', c: COL['Drex Max'], p: [['2026-11-13', 1], ['2026-11-16', 2], ['2026-11-20', 3], ['2026-11-26', 3]] }],
+        note: 'Nov 13: Nace press release. Nov 16, ~Nov 20: Liquid and Bison release posts. Nov 26: AA and Nace FAQ.' } }],
+      src: [['AA leaderboard', AA], ['Liquid d1.2', 'https://liquid.ai/blog/d1-2'], ['Bison', 'https://labs.baseten.co/articles/bison-1-and-groundhog-1-frontier-american-backbone-decision-models']] },
+    { id: 'pos-1-home', title: 'Home page: still “#1”', vis: [IMG('home-rank', 'nace.ai · ' + CAP('Nov 27'), 'https://www.nace.ai')] },
+    { id: 'pos-1-faq', title: '/drex FAQ: “#3 of 18”', vis: [IMG('drex-faq', 'nace.ai/drex · FAQ · ' + CAP('Nov 27'), 'https://www.nace.ai/drex')] },
+  ] },
   { id: 'pos-2', title: 'Strongest true claim: +6.4 over Jev', tags: ['Investor', 'PM'], conf: 'high',
     tbl: { h: ['Index', 'Drex', 'Jev 1.14', 'Gap'], r: [['AA v2.1', '72.6 (Max v1.1)', '66.2', '+6.4'], ['HF, final score', '66.6 (Max v1)', '60.2', '+6.4'],
       ['AA Paperclip (documents, 30%)', '72.8, 3rd of 18', '57.5', '+15.3']], hl: [2] },
-    pts: ['Documents are Drex\'s best test. That fits finance.'],
-    src: [['AA leaderboard', AA], ['HF Jev Decision Index', HFI]] },
-  { id: 'pos-3', title: 'Demos sell games; finance is missing', tags: ['Growth', 'PM', 'Founder'], conf: 'high', chk: 'Nov 27',
-    tbl: { h: ['Use cases shown on /drex', 'Count'], r: [['Games: StarCraft II, Doom, Lemmings, Armada', '4'], ['Vision: Traffic watch, Drex\'s Eye', '2'],
-      ['Browser agent: Ticket purchase', '1'], ['Business process (supply chain)', '1'], ['Finance', '0']], lo: [4] },
-    pts: ['Finance is Nace\'s core business, and Drex for Finance exists.'],
-    src: [['nace.ai/drex', 'https://www.nace.ai/drex']] },
+    pts: ['Documents are Drex\'s best test. That fits finance.'], kids: [
+    { id: 'pos-2-aa', title: 'AA leaderboard: Drex 3rd', vis: [IMG('aa', 'artificialanalysis.ai · Decision Index · ' + CAP('Nov 27'), AA)] },
+    { id: 'pos-2-own', title: 'Nace\'s own table: +10.4', vis: [IMG('drex-bench', 'nace.ai/drex · benchmark table · ' + CAP('Nov 27'), 'https://www.nace.ai/drex')],
+      pts: ['Own measurement of v1.2, not yet on any independent board.'] },
+  ] },
+  { id: 'pos-3', title: 'Demos sell games; finance is missing', tags: ['Growth', 'PM', 'Founder'], conf: 'high', chk: 'Nov 27', kids: [
+    { id: 'pos-3-shot', title: 'The 8 use cases on /drex', vis: [IMG('drex-usecases', 'nace.ai/drex · use cases · ' + CAP('Nov 27'), 'https://www.nace.ai/drex')],
+      tbl: { h: ['Type', 'Count'], r: [['Games: StarCraft II, Doom, Lemmings, Armada', '4'], ['Vision: Traffic watch, Drex\'s Eye', '2'],
+        ['Browser agent: Ticket purchase', '1'], ['Business process (supply chain)', '1'], ['Finance', '0']], lo: [4] } },
+  ] },
   { id: 'pos-4', title: 'Shift to “the model that sees”', tags: ['PM', 'Founder'], conf: 'medium', chk: 'Nov 27',
-    pts: ['Nov 27 hero: screens, images, video; OSWorld-Verified 0.790.', 'Focus moves: agents → documents and finance → computer use.'],
-    src: [['nace.ai/drex', 'https://www.nace.ai/drex']] },
-  { id: 'pos-5', title: '“Trusted by” is mostly not customers', tags: ['Investor'], conf: 'medium',
-    tbl: { h: ['Logo', 'What I found'], r: [['Intel', 'Intel\'s CEO invested personally'], ['General Catalyst', 'investor'],
-      ['Prosper, Mountain America CU', '2025 testimonials for the older NAVI product'], ['Big 4', 'unnamed paid pilot'], ['Barton', 'not found']] },
-    src: [['Industries', 'https://www.nace.ai/industries'], ['Home page, Dec 2025 (archive)', 'https://web.archive.org/web/20251210181208/https://nace.ai/']] },
+    pts: ['Focus moves: agents → documents and finance → computer use.'], kids: [
+    { id: 'pos-4-hero', title: 'New hero, Nov 27', vis: [IMG('drex-hero', 'nace.ai/drex · ' + CAP('Nov 27'), 'https://www.nace.ai/drex')],
+      pts: ['Hero: screens, images, video; OSWorld-Verified 0.790.'] },
+  ] },
+  { id: 'pos-5', title: '“Trusted by” is mostly not customers', tags: ['Investor'], conf: 'medium', kids: [
+    { id: 'pos-5-t', title: 'Six logos checked',
+      tbl: { h: ['Logo', 'What I found'], r: [['Intel', 'Intel\'s CEO invested personally'], ['General Catalyst', 'investor'],
+        ['Prosper, Mountain America CU', '2025 testimonials for the older NAVI product'], ['Big 4', 'unnamed paid pilot'], ['Barton', 'not found']] },
+      src: [['Industries', 'https://www.nace.ai/industries'], ['Home page, Dec 2025 (archive)', 'https://web.archive.org/web/20251210181208/https://nace.ai/']] },
+  ] },
 ] },
 
 { id: 'comp', title: 'Competitors', sum: 'A crowded category. Drex: 3rd on quality, middle on price, low on usage.',
@@ -275,53 +379,73 @@ const TREE = [
     ['Bison 31B', 'Base Labs', '75.9', '154 ms', '—'], ['d1.2-ultra', 'Liquid AI', '74.8', '—', '$250M'],
     ['Drex Max v1.1', 'Nace', '72.6', '283 ms', '$26.5M'], ['SubQ Snap 1.2', 'Subquadratic', '72.6', '162 ms', '$29M'],
     ['Microsoft-Decision-1.1', 'Microsoft', '67.8', '123 ms', '—'], ['Jev 1.14', 'TypeSafe', '66.2', '92 ms', '~$910M']], hl: [2] },
-  src: [['AA leaderboard, Nov 26', AA]],
-  kids: [
+  src: [['AA leaderboard, Nov 26', AA]], kids: [
   { id: 'comp-jev', title: 'Jev: weaker model, ~500× the usage', tags: ['Investor', 'Growth'], conf: 'medium',
     tbl: { h: ['', 'Drex Max', 'Jev 1.14'], r: [['AA index', '72.6', '66.2'], ['OpenRouter, top-5 app tokens', '≈0.53B (Nov 9)', '≈278B (Nov 25)'],
-      ['Hacker News launch post', '4 points', '1,989 points'], ['Raised', '$26.5M', '~$910M']] },
-    pts: ['500× is an order of magnitude: snapshots from different dates.'],
-    src: [['Drex Max, archived Nov 9', 'https://web.archive.org/web/20261109202047/https://openrouter.ai/nace-ai/drex-max'],
-      ['Jev 1.14, archived Nov 25', 'https://web.archive.org/web/20261125000520/https://openrouter.ai/typesafe/jev-1.14'],
-      ['HN: Drex', 'https://news.ycombinator.com/item?id=49848470'], ['HN: Jev', 'https://news.ycombinator.com/item?id=49717558']] },
+      ['Hacker News launch post', '4 points', '1,989 points'], ['Raised', '$26.5M', '~$910M']] }, kids: [
+    { id: 'comp-jev-chart', title: 'OpenRouter usage over time',
+      vis: [{ chart: { t: 'Tokens from the top-5 apps on OpenRouter, billions (log scale)', x: { t: 'date', ticks: ['2026-10-21', '2026-11-01', '2026-11-09', '2026-11-16', '2026-11-25'] },
+        y: { log: true, min: 0.1, max: 1000, ticks: [0.1, 1, 10, 100, 1000] },
+        s: [{ n: 'Jev 1.14', c: COL['Jev 1.14'], p: [['2026-10-21', 16], ['2026-10-28', 37], ['2026-11-16', 199], ['2026-11-25', 278]] },
+            { n: 'Drex Max', c: COL['Drex Max'], p: [['2026-10-26', 0.35], ['2026-10-27', 0.41], ['2026-11-09', 0.53]] }],
+        note: 'Read from archived OpenRouter model pages. Order of magnitude, not exact.' } }],
+      src: [['Drex Max, archived Nov 9', 'https://web.archive.org/web/20261109202047/https://openrouter.ai/nace-ai/drex-max'],
+        ['Jev 1.14, archived Nov 25', 'https://web.archive.org/web/20261125000520/https://openrouter.ai/typesafe/jev-1.14']] },
+    { id: 'comp-jev-or', title: 'OpenRouter: Jev at $0.042', vis: [IMG('or-jev', 'openrouter.ai/typesafe/jev-1.14 · ' + CAP('Nov 27'), 'https://openrouter.ai/typesafe/jev-1.14')],
+      src: [['HN: Drex launch', 'https://news.ycombinator.com/item?id=49848470'], ['HN: Jev launch', 'https://news.ycombinator.com/item?id=49717558']] },
+  ] },
   { id: 'comp-ms', title: 'Microsoft: cheapest, but posts wrong', tags: ['PM', 'Investor'], conf: 'medium', me: true,
     tbl: { h: ['', 'Drex Max', 'Microsoft-Decision-1.1'], r: [['$ per 1M calls (my test)', '$9.00', '$3.98'], ['AA latency', '283 ms', '123 ms'],
       ['Wrong confident posts, reconciliation', '0', '12 of 100']] },
     pts: ['Price wins the easy calls. Safety wins finance.'],
     src: [['Microsoft-Decision-1 announcement', 'https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742']],
-    mine: ['fin_bench.py', 'fin-bench/summary.md'] },
-  { id: 'comp-open', title: 'Open weights: Bison leads', tags: ['Dev', 'Founder'], conf: 'high',
-    tbl: { h: ['Open-weight model', 'AA index', 'Rank of 18'], r: [['Bison 31B', '75.9', '1'], ['Drex 2.0', '61.6', '15']] },
-    src: [['Bison on Hugging Face', 'https://huggingface.co/baselabs/bison-1'], ['AA leaderboard', AA]] },
+    mine: ['fin-bench/summary.md'], kids: [
+    { id: 'comp-ms-chart', title: 'Wrong posts by confidence bar', me: true, vis: [WRONGCHART], pts: ['Full test: My experiments → Finance benchmark → Reconciliation.'] },
+  ] },
+  { id: 'comp-open', title: 'Open weights: Bison leads', tags: ['Dev', 'Founder'], conf: 'high', kids: [
+    { id: 'comp-open-t', title: 'Open-weight ranks on AA',
+      tbl: { h: ['Open-weight model', 'AA index', 'Rank of 18'], r: [['Bison 31B', '75.9', '1'], ['Drex 2.0', '61.6', '15']] },
+      src: [['Bison on Hugging Face', 'https://huggingface.co/baselabs/bison-1'], ['AA leaderboard', AA]] },
+  ] },
 ] },
 
 { id: 'trac', title: 'Traction & money', sum: 'Real but small outside usage. The live community is Kapitsa, not Drex.', kids: [
   { id: 't-gh', title: 'GitHub: Drex slowing, Kapitsa growing', tags: ['Growth', 'Investor'], conf: 'high',
-    chart: { unit: 'stars', s: [
-      { n: 'Kapitsa', c: '#f47230', p: [['2026-10-19', 128], ['2026-10-24', 400], ['2026-11-13', 781], ['2026-11-26', 892]] },
-      { n: 'Drex', c: '#257de0', p: [['2026-10-09', 1], ['2026-10-24', 45], ['2026-11-06', 92], ['2026-11-13', 138], ['2026-11-26', 163]] }] },
-    pts: ['Drex stars per day: 6.6 (Nov 6–13) → 1.9 (Nov 13–26).', 'Kapitsa (Apple Silicon inference): 70 contributors, ~8.5 stars a day.'],
-    src: [['drex-decision-models', 'https://github.com/nace-ai/drex-decision-models'], ['kapitsa', 'https://github.com/nace-ai/kapitsa'],
-      ['Drex repo, archived Oct 24', 'https://web.archive.org/web/20261024122158/https://github.com/nace-ai/drex-decision-models']] },
-  { id: 't-hf', title: 'Hugging Face: 19.7K vs a clone\'s 152K', tags: ['Growth'], conf: 'high',
-    tbl: { h: ['Downloads, all-time', ''], r: [['All Drex models', '19,721'], ['JevK5 (hobby Jev clone)', '152,006'], ['Cloudflare Clef', '106,313']] },
-    pts: ['94% of Nace\'s HF downloads are Kapitsa quants of other models.'],
-    src: [['Nace on HF', 'https://huggingface.co/nace-ai'], ['JevK5', 'https://huggingface.co/alibiserikbay/JevK5'], ['Cloudflare Clef', 'https://huggingface.co/Cloudflare/clef']] },
-  { id: 't-or', title: 'One finance app = half of Drex usage', tags: ['Growth', 'Founder'], conf: 'high',
-    tbl: { h: ['Drex Max top apps on OpenRouter, Nov 9', 'Tokens'], r: [['D1 Finance Intelligence', '273M'], ['SuppliersHub', '70.9M'],
-      ['Velou', '64.4M'], ['Lexdrop', '61.5M'], ['Hermes Agent', '58.1M']], hl: [0] },
-    pts: ['Outside demand is already financial.'],
-    src: [['Drex Max, archived Nov 9', 'https://web.archive.org/web/20261109202047/https://openrouter.ai/nace-ai/drex-max']] },
-  { id: 't-money', title: '$26.5M raised, 3 + 2 customers', tags: ['Investor', 'Founder'], conf: 'high',
-    tbl: { h: ['', ''], r: [['Raised', '$26.5M: $5M (2025) + $21.5M seed (May 2026)'], ['Customers, Aug 2026', '3 live + 2 onboarding'],
-      ['Contract size', 'from $100K / year'], ['TypeSafe (Jev)', '~$910M raised']] },
-    src: [['Seed announcement', 'https://www.nace.ai/blog/announcing-our-seed-investment'],
-      ['CEO interview, Aug 2026', 'https://digitalbusiness.kz/2026-08-26/nasha-kompaniya-mozhet-stoit-bolshe-10-mlrd-bakitzhan-dos-rasskazal-kak-zapustil-startap-nace-ai-v-kremnievoy-doline-i-poluchil-26-5-mln/'],
-      ['TypeSafe round (secondary)', 'https://pulse2.com/typesafe-raises-870-million-series-a-at-7-5-billion-valuation/']] },
-  { id: 't-unit', title: 'API alone can\'t pay for GPUs', tags: ['Investor'], conf: 'medium',
-    sum: 'Estimate: at $0.03 per 1M tokens an H100 earns ~$7K a year against ~$17K rent.',
-    pts: ['Inputs: Nace\'s ~25 requests/s per H100, ~300 tokens per request, ~$2/h rent (assumed).'],
-    src: [['nace.ai/drex', 'https://www.nace.ai/drex']] },
+    pts: ['Drex stars per day: 6.6 (Nov 6–13) → 1.9 (Nov 13–26).'], kids: [
+    { id: 't-gh-chart', title: 'Stars over time',
+      vis: [{ chart: { t: 'GitHub stars', x: { t: 'date', ticks: ['2026-10-09', '2026-10-24', '2026-11-06', '2026-11-13', '2026-11-26'] }, y: { min: 0, max: 1000, ticks: [0, 250, 500, 750, 1000] },
+        s: [{ n: 'Kapitsa', c: COL['Kapitsa'], p: [['2026-10-19', 128], ['2026-10-24', 400], ['2026-11-13', 781], ['2026-11-26', 892]] },
+            { n: 'Drex', c: COL['Drex'], p: [['2026-10-09', 1], ['2026-10-24', 45], ['2026-11-06', 92], ['2026-11-13', 138], ['2026-11-26', 163]] }],
+        note: 'Points from Wayback snapshots and GitHub on Nov 26.' } }],
+      src: [['drex-decision-models', 'https://github.com/nace-ai/drex-decision-models'], ['kapitsa', 'https://github.com/nace-ai/kapitsa']] },
+    { id: 't-gh-kap', title: 'Kapitsa is the live community',
+      tbl: { h: ['', 'Drex repo', 'Kapitsa'], r: [['Stars, Nov 26', '163', '892'], ['Stars a day, Nov 13–26', '1.9', '8.5'], ['Contributors', '—', '70'],
+        ['External PRs answered', 'no (#17 waits since Nov 9)', '913 closed']] } },
+  ] },
+  { id: 't-hf', title: 'Hugging Face: 19.7K vs a clone\'s 152K', tags: ['Growth'], conf: 'high', kids: [
+    { id: 't-hf-t', title: 'Downloads, all-time',
+      tbl: { h: ['Model', 'Downloads'], r: [['All Drex models', '19,721'], ['JevK5 (hobby Jev clone)', '152,006'], ['Cloudflare Clef', '106,313']], hl: [0] },
+      pts: ['94% of Nace\'s HF downloads are Kapitsa quants of other models.'],
+      src: [['Nace on HF', 'https://huggingface.co/nace-ai'], ['JevK5', 'https://huggingface.co/alibiserikbay/JevK5'], ['Cloudflare Clef', 'https://huggingface.co/Cloudflare/clef']] },
+  ] },
+  { id: 't-or', title: 'One finance app = half of Drex usage', tags: ['Growth', 'Founder'], conf: 'high', kids: [
+    { id: 't-or-t', title: 'Top apps, Nov 9',
+      tbl: { h: ['Drex Max top apps on OpenRouter', 'Tokens'], r: [['D1 Finance Intelligence', '273M'], ['SuppliersHub', '70.9M'],
+        ['Velou', '64.4M'], ['Lexdrop', '61.5M'], ['Hermes Agent', '58.1M']], hl: [0] },
+      pts: ['Outside demand is already financial.'],
+      src: [['Drex Max, archived Nov 9', 'https://web.archive.org/web/20261109202047/https://openrouter.ai/nace-ai/drex-max']] },
+  ] },
+  { id: 't-money', title: '$26.5M raised, 3 + 2 customers', tags: ['Investor', 'Founder'], conf: 'high', kids: [
+    { id: 't-money-t', title: 'Money and customers',
+      tbl: { h: ['', ''], r: [['Raised', '$26.5M: $5M (2025) + $21.5M seed (May 2026)'], ['Customers, Aug 2026', '3 live + 2 onboarding'],
+        ['Contract size', 'from $100K / year'], ['TypeSafe (Jev)', '~$910M raised']] },
+      src: [['Seed announcement', 'https://www.nace.ai/blog/announcing-our-seed-investment'], ['TypeSafe round (secondary)', 'https://pulse2.com/typesafe-raises-870-million-series-a-at-7-5-billion-valuation/']] },
+  ] },
+  { id: 't-unit', title: 'API alone can\'t pay for GPUs', tags: ['Investor'], conf: 'medium', kids: [
+    { id: 't-unit-calc', title: 'The estimate',
+      vis: [{ code: '1 H100 ≈ 25 requests/s (Nace)  × 300 tokens  × 31.5M s/year\n      ≈ 237B tokens/year  × $0.03 / 1M   ≈ $7K revenue\nH100 rent ≈ $2/h (assumed)              ≈ $17K cost\nbreak-even ≈ 750 tokens per request' }],
+      src: [['nace.ai/drex (25 RPS)', 'https://www.nace.ai/drex']] },
+  ] },
 ] },
 
 { id: 'exp', title: 'My experiments', sum: 'Two that taught me something. One that is useful.', kids: [
@@ -333,59 +457,78 @@ const TREE = [
     pts: ['Zero-shot, one prompt per task, small samples.'],
     src: [['UCI German Credit', 'https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data'],
       ['CFPB complaints (HF copy)', 'https://huggingface.co/datasets/BEE-spoke-data/consumer-finance-complaints'], ['Drex for Finance on OpenRouter', 'https://openrouter.ai/nace-ai/drex-max-finance']],
-    mine: ['fin_bench.py', 'fin-bench/summary.md', 'fin-bench/raw.json', 'fin-bench/items.json'],
-    kids: [
-    { id: 'x-recon', title: 'Reconciliation: Drex Finance safest', tags: ['PM', 'Founder', 'Investor'], conf: 'medium', me: true,
+    mine: ['fin_bench.py', 'fin-bench/summary.md', 'fin-bench/raw.json', 'fin-bench/items.json'], kids: [
+    { id: 'x-recon', title: 'Reconciliation: Drex Finance safest', me: true,
       sum: 'Most payments auto-posted with zero cash on the wrong invoice.',
       tbl: { h: ['Model', 'Accuracy', 'Auto-posted (p ≥ 0.9)', 'Wrong auto-posts', 'Wire fee', 'Discount', 'Typo in ref'], r: [
         ['Drex for Finance', '77%', '59%', '0', '0%', '47%', '100%'], ['Drex Max', '69%', '47%', '0', '0%', '40%', '53%'],
         ['Jev 1.14', '79%', '45%', '0', '0%', '93%', '67%'], ['Liquid d1.2-ultra', '77%', '55%', '0', '0%', '47%', '100%'],
         ['Microsoft-Decision-1.1', '79%', '55%', '12', '0%', '73%', '100%']], hl: [0], lo: [4] },
-      pts: ['No model understands a wire-fee short payment: 0 of 15 for all.', 'Microsoft posts 12 wire payments to another customer because the amount matched.'],
+      vis: [WRONGCHART,
+        { chart: { t: 'Share of payments auto-posted, %', x: { t: 'num', min: 0.5, max: 0.99, ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 0.99], label: 'auto-post when p ≥' },
+          y: { min: 0, max: 100, ticks: [0, 25, 50, 75, 100] }, s: S(CH.recon_auto) } }],
+      pts: ['No model understands a wire-fee short payment: 0 of 15 for all.'],
       mine: ['fin-bench/summary.md', 'fin-bench/raw.json'] },
-    { id: 'x-credit', title: 'Credit: a 20-line baseline wins', tags: ['Founder', 'Investor', 'PM'], conf: 'medium', me: true,
+    { id: 'x-credit', title: 'Credit: a 20-line baseline wins', me: true,
       sum: 'Zero-shot, decision models rank applicants barely better than chance.',
       tbl: { h: ['Model', 'AUC', 'Brier', 'Mean P(default), true 0.30', 'Cost / application'], r: [
         ['Drex for Finance', '0.58', '0.23', '0.42', '0.70'], ['Drex Max', '0.58', '0.27', '0.47', '0.74'], ['Microsoft-Decision-1.1', '0.58', '0.33', '0.53', '0.67'],
         ['Liquid d1.2-ultra', '0.56', '0.27', '0.50', '0.70'], ['Jev 1.14', '0.54', '0.36', '0.49', '0.72'],
         ['Logistic regression, 800 past loans', '0.81', '0.15', '0.29', '0.49'], ['Decline everyone', '—', '—', '—', '0.71']], hl: [5] },
-      pts: ['Cost uses the dataset\'s own matrix: a bad loan approved costs 5, a good one declined costs 1.', 'Sex, marital status and foreign-worker flag removed from prompts.'],
+      vis: [{ chart: { t: 'ROC curves: who gets ranked riskier', x: { t: 'num', min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], label: 'false positive rate' },
+        y: { min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1] }, ref: [[0, 0], [1, 1]], marks: false,
+        s: S(CH.roc, ['Logistic regression', 'Drex for Finance']) } }],
+      pts: ['Cost: a bad loan approved costs 5, a good one declined costs 1 (the dataset\'s own matrix).', 'Sex, marital status and foreign-worker flag removed from prompts.'],
       mine: ['fin-bench/summary.md'] },
-    { id: 'x-route', title: 'Complaint routing: a tie', tags: ['PM', 'Dev'], conf: 'medium', me: true,
+    { id: 'x-route', title: 'Complaint routing: a tie', me: true,
       tbl: { h: ['Model', 'Accuracy, 8 queues'], r: [['Jev 1.14', '81.9%'], ['Microsoft-Decision-1.1', '81.9%'], ['Liquid d1.2-ultra', '81.9%'],
         ['Drex for Finance', '81.2%'], ['Drex Max', '76.2%']] },
       pts: ['±6 points is noise at 160 items.'], mine: ['fin-bench/summary.md'] },
-    { id: 'x-cost', title: 'Cost and speed', tags: ['Investor', 'Dev'], conf: 'high', me: true,
+    { id: 'x-cost', title: 'Cost and speed', me: true,
       tbl: { h: ['Model', 'Median, with network', 'Tokens / call', '$ per 1M calls'], r: [['Liquid d1.2-ultra', '0.74 s', '261', '$10.96'],
         ['Microsoft-Decision-1.1', '0.71 s', '275', '$11.55'], ['Drex for Finance', '0.75 s', '327', '$19.62'], ['Drex Max', '0.68 s', '330', '$19.80'], ['Jev 1.14', '0.68 s', '567', '$23.81']] },
       mine: ['fin-bench/raw.json'] },
   ] },
   { id: 'x-catan', title: 'Catan: Drex = Jev, a bot beats both', tags: ['Dev', 'PM'], conf: 'high', me: true,
-    sum: '104 mirrored games in the open Catanatron engine (Nov 15).',
-    tbl: { h: ['Player', 'Wins', '95% interval'], r: [['ValueFunction bot', '47%', '—'], ['Drex Max', '27%', '19–36%'], ['Jev 1.14', '26%', '18–35%']] },
-    pts: ['Nace\'s “132–76 vs Jev” did not reproduce.', 'Drex and Jev agree on 60% of 400 decisions: switching models means re-tuning.',
-      'Both buy development cards and rarely build: one-step judges, not planners.'],
-    src: [['Code and runs', GAMES]] },
-  { id: 'x-poker', title: 'Poker: style, not skill', tags: ['Dev'], conf: 'medium', me: true,
-    tbl: { h: ['When bet into', 'Folds'], r: [['Jev 1.14', '71%'], ['Clef', '62%'], ['Drex Max', '56%'], ['GPT-6.1 Terra', '21%'], ['Claude Sonnet', '12%']] },
-    pts: ['Drex vs Jev: +61 bb/100, interval −4 to +127. No winner.', 'Games are good demos and weak proof.'],
-    src: [['Code and runs', GAMES]] },
+    sum: '104 mirrored games in the open Catanatron engine (Nov 15).', kids: [
+    { id: 'x-catan-chart', title: 'Win rate over 104 games', me: true,
+      vis: [{ chart: { t: 'Cumulative win rate, %', x: { t: 'num', min: 4, max: 104, ticks: [4, 26, 52, 78, 104], label: 'games played' },
+        y: { min: 0, max: 60, ticks: [0, 20, 40, 60] }, s: S(CH.catan), marks: false } }],
+      tbl: { h: ['Player', 'Wins', '95% interval'], r: [['ValueFunction bot', '47%', '—'], ['Drex Max', '27%', '19–36%'], ['Jev 1.14', '26%', '18–35%']] },
+      src: [['Code and runs', GAMES]] },
+    { id: 'x-catan-why', title: 'Why: one-step judges',
+      pts: ['Nace\'s “132–76 vs Jev” did not reproduce.', 'Drex and Jev agree on 60% of 400 decisions: switching models means re-tuning.',
+        'Both buy development cards and rarely build: one-step judges, not planners.'], src: [['Code and runs', GAMES]] },
+  ] },
+  { id: 'x-poker', title: 'Poker: style, not skill', tags: ['Dev'], conf: 'medium', me: true, kids: [
+    { id: 'x-poker-t', title: 'Fold rates when bet into', me: true,
+      tbl: { h: ['Player', 'Folds'], r: [['Jev 1.14', '71%'], ['Clef', '62%'], ['Drex Max', '56%'], ['GPT-6.1 Terra', '21%'], ['Claude Sonnet', '12%']] },
+      pts: ['Drex vs Jev: +61 bb/100, interval −4 to +127. No winner.', 'Games are good demos and weak proof.'], src: [['Code and runs', GAMES]] },
+  ] },
 ] },
 
 { id: 'rec', title: 'Recommendations', sum: 'Drex is a strong decision model. Its edge is safe automation in finance: prove that, not rank.', kids: [
   { id: 'r-1', title: '1. Make “Compare on your own cases” real', tags: ['PM', 'Growth', 'Dev'],
-    tbl: { h: ['', ''], r: [['Today', 'a link to sign-up (added Nov 27)'], ['Build', 'upload 200 past decisions → accuracy, Brier, cost, wrong-post rate, disagreements vs Jev / Microsoft / your LLM'],
-      ['Pieces that exist', 'Batches, 120% cashback, Jev-compatible API'], ['Metric', 'share who compare and make a paid call within 14 days']] },
-    src: [['Batches', DOCS + '/guides/batches'], ['Migrate from TypeSafe', DOCS + '/guides/migrate-from-typesafe']] },
-  { id: 'r-2', title: '2. A pinned version is a contract', tags: ['Dev', 'PM'],
-    tbl: { h: ['', ''], r: [['Versions', 'pinned ids never change; 30 days notice before retiring; public changelog; OpenRouter on release day'],
-      ['One truth', 'one price everywhere; a date next to every rank'], ['Fix now', 'email sign-up 402, keyless MCP, retired ids in docs'],
-      ['Metric', '0 price or version mismatches; issue reply < 72 h']] } },
-  { id: 'r-3', title: '3. Lead with finance safety', tags: ['Founder', 'Investor', 'Growth'],
-    tbl: { h: ['', ''], r: [['Publish', 'an open finance benchmark that scores wrong posts, not only accuracy'],
-      ['Train', 'short payments: wire fees and discounts (0 of 15 today)'], ['Sell', 'credit as fine-tuning on the lender\'s outcomes, not zero-shot'],
-      ['Show', 'a finance demo next to Doom and StarCraft'], ['Metric', 'finance domains with 1,000+ calls a week']] },
-    mine: ['fin-bench/summary.md'] },
+    tbl: { h: ['', ''], r: [['Today', 'a link to sign-up (added Nov 27)'], ['Pieces that exist', 'Batches, 120% cashback, Jev-compatible API'],
+      ['Metric', 'share who compare and make a paid call within 14 days']] }, kids: [
+    { id: 'r-1-flow', title: 'The flow',
+      vis: [{ flow: { cols: [[['a', 'Upload 200 past decisions']], [['b', 'Run Drex and your current model']],
+        [['c', 'Report: accuracy · Brier · cost · wrong posts']], [['d', 'Paid call within 14 days', 'ok']]], e: [['a', 'b'], ['b', 'c'], ['c', 'd']] } }],
+      src: [['Batches', DOCS + '/guides/batches'], ['Migrate from TypeSafe', DOCS + '/guides/migrate-from-typesafe']] },
+  ] },
+  { id: 'r-2', title: '2. A pinned version is a contract', tags: ['Dev', 'PM'], kids: [
+    { id: 'r-2-t', title: 'What to promise',
+      tbl: { h: ['', ''], r: [['Versions', 'pinned ids never change; 30 days notice before retiring; public changelog; OpenRouter on release day'],
+        ['One truth', 'one price everywhere; a date next to every rank'], ['Fix now', 'email sign-up 402, keyless MCP, retired ids in docs'],
+        ['Metric', '0 price or version mismatches; issue reply < 72 h']] } },
+  ] },
+  { id: 'r-3', title: '3. Lead with finance safety', tags: ['Founder', 'Investor', 'Growth'], kids: [
+    { id: 'r-3-t', title: 'What to do',
+      tbl: { h: ['', ''], r: [['Publish', 'an open finance benchmark that scores wrong posts, not only accuracy'],
+        ['Train', 'short payments: wire fees and discounts (0 of 15 today)'], ['Sell', 'credit as fine-tuning on the lender\'s outcomes, not zero-shot'],
+        ['Show', 'a finance demo next to Doom and StarCraft'], ['Metric', 'finance domains with 1,000+ calls a week']] },
+      mine: ['fin-bench/summary.md'] },
+  ] },
 ] },
 ];
 
@@ -509,22 +652,100 @@ function table(t) {
   const head = t.h.some(Boolean) ? `<tr>${t.h.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` : '';
   return `<table>${head}${t.r.map((r, i) => `<tr class="${hl.has(i) ? 'hl' : lo.has(i) ? 'lo' : ''}">${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
 }
-function chart(c) {
-  const W = 520, H = 190, L = 40, R = 92, T = 10, B = 24;
-  const all = c.s.flatMap(s => s.p), t = d => new Date(d + 'T00:00:00Z').getTime();
-  const t0 = Math.min(...all.map(p => t(p[0]))), t1 = Math.max(...all.map(p => t(p[0]))), ymax = Math.ceil(Math.max(...all.map(p => p[1])) / 250) * 250;
-  const X = d => L + (t(d) - t0) / (t1 - t0) * (W - L - R), Y = v => T + (1 - v / ymax) * (H - T - B);
+const PAGES = 'https://alyasska.github.io/drex-teardown/';
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dlabel = d => { const [, m, dd] = d.split('-'); return MON[+m - 1] + ' ' + (+dd); };
+const fnum = v => Math.abs(v) >= 1000 ? (v / 1000) + 'K' : String(v);
+
+function lineChart(c) {
+  const W = 620, H = 250, L = 46, T = 10, B = c.x.label ? 42 : 26;
+  const labs = c.s.filter(s => s.lab !== false), R = labs.length ? 150 : 16;
+  const xv = v => c.x.t === 'date' ? Date.parse(v + 'T00:00:00Z') : v;
+  const allx = c.s.flatMap(s => s.p.map(p => xv(p[0]))).concat((c.x.ticks || []).map(xv));
+  const x0 = c.x.min != null ? xv(c.x.min) : Math.min(...allx), x1 = c.x.max != null ? xv(c.x.max) : Math.max(...allx);
+  const ally = c.s.flatMap(s => s.p.map(p => p[1])), yt = c.y.ticks || [];
+  const y0 = c.y.min != null ? c.y.min : Math.min(0, ...ally), y1 = c.y.max != null ? c.y.max : Math.max(...ally, ...yt);
+  const ly = v => c.y.log ? Math.log10(v) : v;
+  const X = v => L + (xv(v) - x0) / (x1 - x0) * (W - L - R);
+  const Y = v => { let f = (ly(v) - ly(y0)) / (ly(y1) - ly(y0)); if (c.y.inv) f = 1 - f; return T + (1 - f) * (H - T - B); };
+  const fy = c.y.fmt || fnum, fx = c.x.t === 'date' ? dlabel : String;
   let g = '';
-  for (let v = 0; v <= ymax; v += 250) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? '#e7e7e7' : '#c2c2c2'}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
-  ['2026-10-09', '2026-10-24', '2026-11-13', '2026-11-26'].forEach(d => { const [, m, dd] = d.split('-');
-    g += `<text x="${X(d)}" y="${H - 6}" text-anchor="middle">${['Oct', 'Nov'][+m - 10]} ${+dd}</text>`; });
+  yt.forEach((v, i) => g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${i === 0 && !c.y.inv ? '#c4c4bd' : '#ececE7'}"/>` +
+    `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${fy(v)}</text>`);
+  (c.x.ticks || []).forEach(v => g += `<text x="${X(v)}" y="${H - B + 17}" text-anchor="middle">${fx(v)}</text>`);
+  if (c.x.label) g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="ax">${esc(c.x.label)}</text>`;
+  if (c.ref) g += `<line x1="${X(c.ref[0][0])}" y1="${Y(c.ref[0][1])}" x2="${X(c.ref[1][0])}" y2="${Y(c.ref[1][1])}" stroke="#b9b9b2" stroke-dasharray="4 4"/>`;
   c.s.forEach(s => {
-    g += `<polyline fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" points="${s.p.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}"/>`;
-    s.p.forEach(p => g += `<g><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${s.c}" stroke="#fff" stroke-width="2"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="10" fill="transparent"><title>${s.n} · ${p[0]} · ${p[1]} ${c.unit}</title></circle></g>`);
-    const last = s.p.at(-1); g += `<text class="end" x="${X(last[0]) + 9}" y="${Y(last[1]) + 4}">${s.n} ${last[1]}</text>`;
+    g += `<polyline fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${s.p.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`;
+    s.p.forEach(p => {
+      if (c.marks !== false) g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6" fill="${s.c}" stroke="#fff" stroke-width="1.5"/>`;
+      g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="9" fill="transparent"><title>${esc(s.n)} · ${fx(p[0])} · ${fy(p[1])}</title></circle>`;
+    });
   });
-  return `<div class="chart"><div class="lg">${c.s.map(s => `<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}<span>GitHub ${c.unit}</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg></div>`;
+  const lab = labs.map(s => ({ s, y: Y(s.p.at(-1)[1]), x: X(s.p.at(-1)[0]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 14) lab[i].y = lab[i - 1].y + 14;
+  lab.forEach(l => g += `<text class="end" x="${l.x + 9}" y="${l.y + 4}">${esc(l.s.n)}</text>`);
+  const lg = c.s.length > 1 ? `<div class="lg">${c.s.map(s => `<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>` : '';
+  return `<div class="chart"><div class="ct">${esc(c.t)}</div>${lg}<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>${c.note ? `<div class="cn">${esc(c.note)}</div>` : ''}</div>`;
 }
+
+function flow(f) {
+  const BW = 138, BH = 40, GX = 36, GY = 12, cols = f.cols;
+  const W = cols.length * BW + (cols.length - 1) * GX + 4, H = Math.max(...cols.map(c => c.length)) * (BH + GY) - GY + 4;
+  const pos = {};
+  cols.forEach((col, i) => { const h = col.length * (BH + GY) - GY, top = 2 + (H - 4 - h) / 2;
+    col.forEach(([id, t, k], j) => pos[id] = { x: 2 + i * (BW + GX), y: top + j * (BH + GY), t, k }); });
+  let g = '<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b5b5ae"/></marker></defs>';
+  f.e.forEach(([a, b]) => { const p = pos[a], q = pos[b], x1 = p.x + BW, y1 = p.y + BH / 2, x2 = q.x - 2, y2 = q.y + BH / 2, m = (x1 + x2) / 2;
+    g += `<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${q.k === 'bad' ? '#d9a95b' : '#c4c4bd'}" stroke-width="1.4" marker-end="url(#ar)"/>`; });
+  Object.values(pos).forEach(p => {
+    const words = p.t.split(' '), lines = []; let cur = '';
+    words.forEach(w => { if ((cur + ' ' + w).trim().length > 20) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); lines.push(cur);
+    const cls = p.k === 'ok' ? 'ok' : p.k === 'bad' ? 'bad' : '';
+    g += `<g class="fb ${cls}"><rect x="${p.x}" y="${p.y}" width="${BW}" height="${BH}" rx="8"/>` +
+      lines.slice(0, 2).map((l, i) => `<text x="${p.x + BW / 2}" y="${p.y + BH / 2 + (i - (Math.min(lines.length, 2) - 1) / 2) * 13 + 4}" text-anchor="middle">${esc(l)}</text>`).join('') + '</g>';
+  });
+  return `<div class="flow"><svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg></div>`;
+}
+
+function timeline(items) {
+  const W = 640, H = 150, L = 70, R = 70, n = items.length, X = i => L + i * (W - L - R) / (n - 1), t = d => Date.parse(d + 'T00:00:00Z');
+  let g = `<line x1="${L - 30}" x2="${W - R + 30}" y1="70" y2="70" stroke="#c4c4bd" stroke-width="1.5"/>`;
+  items.forEach(([d, label, note], i) => { const x = X(i), last = i === n - 1;
+    if (i) { const days = Math.round((t(d) - t(items[i - 1][0])) / 864e5), mx = (X(i - 1) + x) / 2;
+      g += `<rect x="${mx - 24}" y="61" width="48" height="18" rx="9" fill="${days <= 2 ? '#fdeaea' : '#f3f3ef'}"/>` +
+        `<text x="${mx}" y="74" text-anchor="middle" class="tl-g${days <= 2 ? ' hot' : ''}">${days} ${days === 1 ? 'day' : 'days'}</text>`; }
+    g += `<circle cx="${x}" cy="70" r="5.5" fill="${last ? '#ec4647' : '#fff'}" stroke="${last ? '#ec4647' : '#8b8b85'}" stroke-width="1.5"/>` +
+      `<text x="${x}" y="45" text-anchor="middle" class="tl-d">${dlabel(d)}</text>` +
+      label.split(', ').map((l, k) => `<text x="${x}" y="${100 + k * 15}" text-anchor="middle" class="tl-t">${esc(l)}</text>`).join('') +
+      (note ? `<text x="${x}" y="${100 + label.split(', ').length * 15}" text-anchor="middle" class="tl-d">${esc(note)}</text>` : ''); });
+  return `<div class="tl"><svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg></div>`;
+}
+
+function visual(v) {
+  if (v.img) return `<figure class="shot"><img src="img/${v.img}.webp" loading="lazy" alt="${esc(v.cap)}" data-full="1"
+      onerror="this.onerror=null;this.src='${PAGES}img/${v.img}.webp'"><figcaption><a href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.cap)} ↗</a></figcaption></figure>`;
+  if (v.chart) return lineChart(v.chart);
+  if (v.flow) return flow(v.flow);
+  if (v.timeline) return timeline(v.timeline);
+  if (v.code) return `<pre class="code">${esc(v.code)}</pre>`;
+  if (v.quote) return `<blockquote class="q">“${esc(v.quote)}”<cite>${esc(v.by)}</cite></blockquote>`;
+  return '';
+}
+const KIND = n => { const v = (n.vis || [])[0] || {};
+  return v.img ? 'Screenshot' : v.chart ? 'Line graph' : v.flow ? 'Diagram' : v.timeline ? 'Timeline' : v.code ? 'Output' : v.quote ? 'Quote' : n.tbl ? 'Table' : 'Notes'; };
+const firstTbl = n => n.tbl || kids(n).map(firstTbl).find(Boolean) || null;
+const miniTbl = t => `<table class="mini">${t.r.slice(0, 4).map(r => `<tr>${r.slice(0, 2).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const firstVis = n => { const v = (n.vis || []).find(x => x.img || x.chart || x.flow || x.timeline); if (v) return v;
+  for (const k of kids(n)) { const r = firstVis(k); if (r) return r; } return null; };
+function card(c) {
+  const v = firstVis(c);
+  const thumb = v && v.img ? `<img src="img/${v.img}.webp" loading="lazy" alt="" onerror="this.onerror=null;this.src='${PAGES}img/${v.img}.webp'">`
+    : v ? visual(v) : firstTbl(c) ? miniTbl(firstTbl(c)) : `<span class="kind">${KIND(c)}</span>`;
+  const n = kids(c).length ? `<span class="cnt">${kids(c).length} inside</span>` : '';
+  return `<button class="card" data-go="${c.id}"><span class="th">${thumb}</span><span class="tt">${esc(c.title)}</span>${n}</button>`;
+}
+
 const CONF = { high: ['hi', 'High confidence'], medium: ['md', 'Medium confidence'] };
 function panel() {
   const n = byId.get(sel), path = pathTo(sel);
@@ -534,7 +755,7 @@ function panel() {
     h += `<table>${kids(n).map(c => `<tr><td><a data-go="${c.id}" style="cursor:pointer">${esc(c.title)}</a></td><td>${esc(c.sum)}</td></tr>`).join('')}</table>`;
   } else if (sel === 'root') {
     h += `<ol class="did">${DID.map(([t, id]) => `<li><a data-go="${id}">${esc(t)}</a></li>`).join('')}</ol>`;
-    h += `<h3>Sections</h3><div class="kids">${kids(n).map(c => `<button data-go="${c.id}">${esc(c.title)}</button>`).join('')}</div>`;
+    h += `<h3>Sections</h3><div class="cards">${kids(n).map(card).join('')}</div>`;
   } else {
     const chips = [];
     if (n.conf) chips.push(`<span class="chip ${CONF[n.conf][0]}">${CONF[n.conf][1]}</span>`);
@@ -544,10 +765,10 @@ function panel() {
     if (chips.length) h += `<div class="chips">${chips.join('')}</div>`;
     if (n.sum) h += `<p class="sum">${esc(n.sum)}</p>`;
     if (n.vs) h += `<div class="vs"><b>Compared with:</b> ${esc(n.vs[0])}. <b>Why:</b> ${esc(n.vs[1])}.</div>`;
-    if (n.tbl) h += table(n.tbl);
-    if (n.chart) h += chart(n.chart);
     if (n.pts?.length) h += `<ul class="pts">${n.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
-    if (kids(n).length) h += `<h3>Inside</h3><div class="kids">${kids(n).map(c => `<button data-go="${c.id}">${esc(c.title)}</button>`).join('')}</div>`;
+    if (n.tbl) h += table(n.tbl);
+    (n.vis || []).forEach(v => h += visual(v));
+    if (kids(n).length) h += `<h3>Inside</h3><div class="cards">${kids(n).map(card).join('')}</div>`;
     const ev = (n.src || []).map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><span class="u">${esc(dom(u))}</span></li>`)
       .concat((n.mine || []).map(f => REPO ? `<li><a href="${esc(REPO + '/blob/main/' + f)}" target="_blank" rel="noopener">${esc(f)}</a><span class="u">my code &amp; data</span></li>`
         : `<li><code>${esc(f)}</code><span class="u">my code &amp; data</span></li>`));
@@ -555,7 +776,10 @@ function panel() {
   }
   P.innerHTML = h; P.scrollTop = 0;
   P.querySelectorAll('[data-go]').forEach(a => a.onclick = () => go(a.dataset.go));
+  P.querySelectorAll('figure.shot img').forEach(im => im.onclick = () => { LB.querySelector('img').src = im.currentSrc || im.src; LB.classList.add('on'); });
 }
+const LB = document.getElementById('lb');
+LB.onclick = () => LB.classList.remove('on');
 function go(id) {
   if (id === '@lens') return setView('lens');
   if (!byId.has(id)) { if (VIEW !== 'topic') setView('topic', id); return; }
@@ -587,6 +811,7 @@ addEventListener('keydown', e => {
   e.preventDefault();
 });
 addEventListener('resize', draw);
+addEventListener('keydown', e => { if (e.key === 'Escape') LB.classList.remove('on'); });
 setTimeout(() => document.getElementById('keys').classList.remove('show'), 4000);
 
 const h0 = decodeURIComponent(location.hash.slice(1));
