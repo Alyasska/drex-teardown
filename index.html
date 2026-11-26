@@ -23,11 +23,10 @@
   .seg { display: inline-flex; }
   .seg button, header a.dl { font: inherit; font-size: .92em; border: 1px solid var(--line); background: var(--card); color: var(--ink2);
          padding: .22em .85em; cursor: pointer; text-decoration: none; }
-  .seg button { font-size: 1.08em !important; font-weight: 600; padding: .5em 1.4em !important; }
-  .seg button:first-child { border-radius: 9px 0 0 9px; }
-  .seg button:last-child { border-radius: 0 9px 9px 0; border-left: 0; }
-  .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .vlab { font-size: .8em; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 650; }
+  .seg button { font-size: 1.08em !important; font-weight: 600; padding: .45em 1.3em !important; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; }
+  .seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+  .seg button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   header a.dl { border-radius: 6px; }
   header a.dl:hover, .seg button:hover:not(.on) { border-color: var(--accent); color: var(--accent); }
   main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(420px, 3fr); }
@@ -153,12 +152,11 @@
   #lb { position: fixed; inset: 0; background: rgba(20,20,20,.82); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; }
   #lb.on { display: flex; }
   #lb img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
-  #keys { position: fixed; left: 16px; bottom: 14px; z-index: 5; font-size: 15px; color: var(--ink); background: #fff;
-          border: 1px solid var(--edge); border-radius: 12px; padding: .65em 1em; box-shadow: 0 4px 16px rgba(0,0,0,.08); line-height: 2; }
-  #keys .kt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 650; line-height: 1.4; }
-  #keys .kr { display: flex; gap: 1.3em; flex-wrap: wrap; }
-  #keys .km { color: var(--ink2); font-size: .93em; }
-  kbd { font: 600 13px ui-monospace, monospace; border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 6px; padding: .05em .5em; background: #f7f7f4; color: var(--ink); margin-right: .25em; }
+  #keys { position: fixed; right: 14px; bottom: 10px; font-size: 14px; color: var(--ink2); background: rgba(255,255,255,.72);
+          border: 1px solid var(--line); border-radius: 8px; padding: .45em .85em; opacity: .55; transition: opacity .25s; line-height: 1.9; }
+  #keys:hover, #keys.show { opacity: 1; }
+  #keys .kr { display: flex; gap: 1.2em; flex-wrap: wrap; }
+  kbd { font: 12.5px ui-monospace, monospace; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 4px; padding: 0 .35em; background: #fff; margin-right: .2em; }
 </style>
 </head>
 <body>
@@ -166,7 +164,7 @@
   <h1>Drex · product analysis</h1>
   <span class="date">27 Nov 2026</span>
   <div class="sp"></div>
-  <span class="vlab">View</span><span class="seg"><button id="vTopic">By topic</button><button id="vLens">By lens · 5 roles</button></span>
+  <span class="seg"><button id="vTopic">By topic</button><button id="vLens">By lens</button></span>
   <a class="dl" id="dl" href="#" download="drex-analysis.html">Download</a>
 </header>
 <main>
@@ -174,7 +172,7 @@
   <div id="panel"></div>
 </main>
 <div id="lb"><img alt=""></div>
-<div id="keys"><div class="kt">Keyboard</div><div class="kr"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>→</kbd>open</span><span><kbd>←</kbd>back</span></div><div class="kr"><span><kbd>N</kbd><kbd>P</kbd>next / previous</span><span><kbd>L</kbd>topic ↔ lens</span><span><kbd>Esc</kbd>close image</span></div><div class="kr km"><span>Click a node to open it</span><span>Click a screenshot to zoom</span></div></div>
+<div id="keys" class="show"><div class="kr"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>→</kbd>open</span><span><kbd>←</kbd>back</span></div><div class="kr"><span><kbd>N</kbd><kbd>P</kbd>next / previous</span><span><kbd>L</kbd>topic ↔ lens</span><span><kbd>Esc</kbd>close image</span></div><div class="kr"><span>Click a node to open it</span><span>Click a screenshot to zoom</span></div></div>
 
 <script>
 const SRC = '<!doctype html>\n' + document.documentElement.outerHTML;  // for Download, before rendering
@@ -1093,6 +1091,7 @@ addEventListener('keydown', e => {
   e.preventDefault();
 });
 addEventListener('resize', draw);
+setTimeout(() => document.getElementById('keys').classList.remove('show'), 4000);
 addEventListener('keydown', e => { if (e.key === 'Escape') LB.classList.remove('on'); });
 
 const h0 = decodeURIComponent(location.hash.slice(1));
